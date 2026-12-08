@@ -1,0 +1,25 @@
+# Ferramentas locais / agentes
+.omc/
+.claude/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Logs
+*.log
+
+# Dependências / builds (caso venham a existir)
+node_modules/
+dist/
+build/
