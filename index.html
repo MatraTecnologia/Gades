@@ -651,6 +651,68 @@ body{font-size:17.5px;line-height:1.68}
 .gg li::before{content:"";width:8px;height:8px;margin-top:10px;border-radius:2px;background:var(--g2);flex:none}
 .gg-note{max-width:860px;margin:28px auto 0;text-align:center;font-size:15px;color:var(--tx3)}
 
+/* ===== topo: carrossel claro com fotos (ref. IOB Consultoria) ===== */
+.hero{position:relative;background:#FBF6EA!important;padding:0!important;min-height:0;display:block;overflow:hidden;isolation:isolate}
+.hero::before{display:none!important}
+.hs{position:relative;height:min(80vh,680px);min-height:460px}
+.sl{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility .9s}
+.sl.on{opacity:1;visibility:visible}
+.sl::before{content:"";position:absolute;inset:0;background:var(--img) right top/cover no-repeat;transform:scale(1.03);transform-origin:70% 0;transition:transform 7s linear;z-index:-2}
+.sl.on::before{transform:scale(1)}
+.sl::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(251,246,234,.97) 0%,rgba(248,239,218,.92) 32%,rgba(236,214,166,.55) 47%,rgba(212,166,74,.16) 60%,rgba(212,166,74,0) 72%),
+    radial-gradient(60% 90% at 100% 100%,rgba(212,166,74,.38),transparent 60%),
+    linear-gradient(0deg,rgba(169,123,44,.22),transparent 35%)}
+.sl::before{filter:sepia(.22) saturate(1.08) contrast(1.03) brightness(.98)}
+.hs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#8C6420,#E9C77B 35%,#D4A64A 60%,#8C6420);z-index:3}
+.sl-tx{position:relative}
+.sl-tx::after{content:"";position:absolute;left:-28px;top:-6px;bottom:-6px;width:1px;background:linear-gradient(180deg,transparent,rgba(169,123,44,.55),transparent)}
+.dots button{background:rgba(140,100,32,.28)}
+.arr button{background:rgba(251,246,234,.9);border-color:rgba(169,123,44,.45);color:#5a3f10}
+.arr button:hover{background:#D4A64A;border-color:#D4A64A;color:#0A0A0A}
+.sl .wrap{width:100%}
+.sl-tx{max-width:470px}
+.sl-tx::before{content:"";display:block;width:44px;height:3px;border-radius:2px;background:#B8862F;margin-bottom:22px}
+.sl h1,.sl .h1{font-family:'Manrope',system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.14;font-size:clamp(2rem,3.3vw,2.9rem);color:#141414;margin:0;text-wrap:balance}
+.sl .gd{color:#9A6F24;display:block;font-weight:700}
+.sl .tag{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:99px;background:#0A0A0A;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sl-tx:has(.tag)::before{display:none}
+.sl .btn{margin-top:30px;min-height:52px;font-size:15.5px}
+.hs-ctl{position:absolute;left:0;right:0;bottom:30px;display:flex;align-items:center;justify-content:space-between}
+.dots{display:flex;gap:10px}
+.dots button{width:34px;height:6px;border-radius:99px;border:0;background:rgba(10,10,10,.22);cursor:pointer;padding:0;transition:background .3s,width .3s}
+.dots button[aria-selected="true"]{background:#A97B2C;width:56px}
+.arr{display:flex;gap:10px}
+.arr button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(10,10,10,.18);background:rgba(255,255,255,.85);color:#0A0A0A;display:grid;place-items:center;cursor:pointer}
+.arr button:hover{border-color:#A97B2C}
+.ribs{display:none!important}
+@media(max-width:760px){.hs{height:auto;min-height:0;display:grid}.sl{position:relative;grid-area:1/1;flex-direction:column;align-items:stretch}.sl::before{position:relative;display:block;height:260px;inset:auto;background-position:75% center}.sl::after{top:180px;height:80px;bottom:auto;background:linear-gradient(180deg,rgba(251,246,234,0),#FBF6EA)}.sl{background:linear-gradient(180deg,#FBF6EA 60%,#F3E6C6);isolation:isolate}.sl-tx::after{display:none}.sl .wrap{padding-top:8px;padding-bottom:86px}.sl h1,.sl .h1{font-size:2.1rem}.sl .btn{margin-top:24px}.arr{display:none}.hs-ctl{bottom:34px}}
+/* ===== versão enxuta (UI) ===== */
+.sh p:not(.eye){display:none}
+.bx p,.bento-f,.fc span,.hcard .hq,.fin .mini,.fin p+p,.quiz,.pc p:not(.pk){display:none!important}
+.bx{min-height:200px}
+.fq details:nth-child(n+7){display:none}
+.sec{padding:96px 0}
+.sol .tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
+.sol .tabs button{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--tx2);font-weight:700;font-size:15.5px;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.sol .tabs button:hover{border-color:var(--g2)}
+.sol .tabs button[aria-selected="true"]{background:var(--g2);border-color:var(--g2);color:#0A0A0A}
+.tp{margin:26px auto 0;max-width:900px;border-radius:24px;padding:38px 40px;background:var(--panel);border:1px solid rgba(212,166,74,.35);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;animation:pop .35s var(--ease) both}
+.tp[hidden]{display:none}
+.tp h3{font-size:clamp(1.5rem,2.6vw,2.05rem)}
+.tp ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:12px}
+.tp li{display:flex;align-items:flex-start;gap:12px;font-size:17px;color:var(--tx2)}
+.tp li i{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--g2);color:#0A0A0A;margin-top:2px}
+.tp li i .ico{width:13px;height:13px;stroke-width:3.2}
+@media(max-width:760px){.sol .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px;scrollbar-width:none}.tp{grid-template-columns:1fr;padding:28px 22px}.tp .btn{width:100%}.sec{padding:72px 0}}
+
+@media (prefers-reduced-motion:reduce){.sl::before{transform:none!important}}
+
+.hdr .logo{flex:none}.logo small{white-space:nowrap}
+@media(min-width:1061px){.nav{gap:20px}.nav .lk{font-size:15px}}
+@media(min-width:1061px) and (max-width:1300px){.nav .acc{display:none}}
+@media(min-width:1061px) and (max-width:1240px){.nav{gap:16px}.nav .lk[href="#como-funciona"]{display:none}.nav .lk{font-size:14.5px}.nav .btn{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -716,52 +778,35 @@ body{font-size:17.5px;line-height:1.68}
 </header>
 
 <main>
-<section class="hero" id="inicio">
-  <div class="wrap hero-g">
-    <div>
-      <span class="badge"><i></i>Diagnóstico sem custo · últimos 5 anos</span>
-      <span class="eye">Recuperação e inteligência tributária para empresas e grupos econômicos</span>
-      <h1>Sua empresa pagou imposto a mais. <span class="grad">A Gades traz de volta.</span></h1>
-      <p class="lead">Auditamos os últimos 5 anos da sua empresa ou de todo o seu grupo econômico, nota a nota. Encontramos o que foi pago indevidamente, cuidamos de toda a recuperação e protegemos seu negócio da fiscalização de 2026 e da Reforma Tributária. <strong>Você não compra um software: ganha um time de especialistas fazendo tudo por você.</strong></p>
-      <div class="cta">
+<section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques da Gades">
+  <div class="hs" id="hs">
+    <div class="sl on" style="--img:url('hero-1.jpg')" role="group" aria-roledescription="slide" aria-label="1 de 3">
+      <div class="wrap"><div class="sl-tx">
+        <h1>Você sabe se sua empresa paga imposto a mais? <span class="gd">A Gades descobre e traz de volta.</span></h1>
         <a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
-        <a class="btn btn-out" href="https://wa.me/5543000000000">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
-      </div>
-      <p class="fn">Diagnóstico sem custo e sem compromisso. Você só decide depois de ver os números.</p>
+      </div></div>
     </div>
-
-    <div class="hc" role="group" aria-label="Exemplo ilustrativo de relatório de créditos da Gades">
-      <div class="glow"></div>
-      <span class="coin c3" aria-hidden="true">R$</span>
-      <span class="coin c1" aria-hidden="true">R$</span>
-      <div class="win">
-        <div class="win-h"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Relatório de créditos</span></div>
-        <div class="win-b">
-          <div class="win-t"><b>Indústria Exemplo Ltda</b><small>Lucro Real · 60 meses auditados · exemplo ilustrativo</small></div>
-          <div class="wr th"><span>TRIBUTO</span><span>PERÍODO</span><span>VALOR</span><span>STATUS</span></div>
-          <div class="wr"><span>PIS/COFINS sobre insumos</span><span>60 meses</span><span class="v">R$ 224.153,70</span><span class="pi p-ok">Validado</span></div>
-          <div class="wr"><span>INSS verbas indenizatórias</span><span>60 meses</span><span class="v">R$ 151.060,10</span><span class="pi p-q">Compensando</span></div>
-          <div class="wr"><span>Créditos de depreciação</span><span>48 meses</span><span class="v">R$ 112.076,84</span><span class="pi p-ok">Validado</span></div>
-          <div class="wtot"><small>Total a recuperar · com Selic</small><b id="tot">R$ 487.290,64</b></div>
-        </div>
-      </div>
-      <div class="kp">
-        <p>Créditos por tributo</p>
-        <div class="dn"><div>3 teses<br>validadas</div></div>
-        <div class="lgd">
-          <div><i style="background:#3B32F5"></i>PIS/COFINS<b>46%</b></div>
-          <div><i style="background:#A15BFF"></i>INSS<b>31%</b></div>
-          <div><i style="background:#F08BD0"></i>Depreciação<b>23%</b></div>
-        </div>
-      </div>
-      <span class="coin c2" aria-hidden="true">R$</span>
-      <div class="ag">
-        <span class="av"><svg width="22" height="22" aria-hidden="true"><use href="#mk2"/></svg></span>
-        <div><b>Especialista Gades<small>agora</small></b><p>Encontramos R$ 487 mil em créditos. Posso te mostrar o relatório?</p></div>
-      </div>
-      <span class="chx a"><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i>Crédito validado</span>
-      <span class="chx b"><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i>Compensação enviada</span>
+    <div class="sl" style="--img:url('hero-2.jpg')" role="group" aria-roledescription="slide" aria-label="2 de 3" aria-hidden="true">
+      <div class="wrap"><div class="sl-tx">
+        <p class="tag">Notícia · STF</p>
+        <h2 class="h1">STF tira o ISS do PIS e da Cofins. <span class="gd">Veja se sua empresa tem a receber.</span></h2>
+        <a class="btn btn-gold" href="blog.html#stf-exclui-iss-pis-cofins" tabindex="-1">Entender o que muda <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </div></div>
     </div>
+    <div class="sl" style="--img:url('hero-3.jpg')" role="group" aria-roledescription="slide" aria-label="3 de 3" aria-hidden="true">
+      <div class="wrap"><div class="sl-tx">
+        <h2 class="h1">Recuperação com segurança: <span class="gd">cada valor com lei, cálculo e documento.</span></h2>
+        <a class="btn btn-gold" href="#analise" tabindex="-1">Fazer diagnóstico gratuito <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </div></div>
+    </div>
+  </div>
+  <div class="hs-ctl wrap">
+    <div class="dots" role="tablist" aria-label="Escolher destaque">
+      <button type="button" role="tab" aria-selected="true" aria-label="Destaque 1"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="Destaque 2"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="Destaque 3"></button>
+    </div>
+    <div class="arr"><button type="button" id="hsP" aria-label="Destaque anterior"><svg class="ico" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button><button type="button" id="hsN" aria-label="Próximo destaque"><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
   </div>
 </section>
 
@@ -791,202 +836,30 @@ body{font-size:17.5px;line-height:1.68}
   </div>
 </section>
 
-<div class="glowstrip" aria-hidden="true"></div>
-
-<section class="sect" aria-label="Setores atendidos">
+<section class="sec sol" id="solucoes">
   <div class="wrap">
-    <div class="sh rv"><h2>Para empresas do Lucro Real, Presumido e Simples, <span class="grad">de todos os setores</span></h2></div>
-  </div>
-  <div class="marq"><div class="marq-t" id="marq"></div></div>
-  <div class="cta-c"><a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
-</section>
-
-<section class="svc s1" id="recuperacao">
-  <div class="wrap">
-    <p class="eye rv">Recuperação tributária · os últimos 5 anos</p>
-    <h2 class="rv">A Recuperação Tributária encontra, nota a nota, o imposto que sua empresa pagou a mais</h2>
-    <p class="sub rv">PIS, COFINS, INSS e outros tributos recolhidos indevidamente voltam para o caixa corrigidos pela Selic, por compensação ou restituição.</p>
-    <div class="svc-g">
-      <div class="rv">
-        <div class="tbl">
-          <div class="tr th"><span>ETAPA</span><span>SEM A GADES</span><span>COM A GADES</span></div>
-          <div class="tr"><span class="st"><i>1</i>Levanta os créditos</span><span class="no">Ninguém revisa o passado</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>60 meses auditados, nota a nota</span></div>
-          <div class="tr"><span class="st"><i>2</i>Valida cada tese</span><span class="no">Tese genérica, sem lastro</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Fundamento legal e documento de suporte</span></div>
-          <div class="tr"><span class="st"><i>3</i>Calcula os valores</span><span class="no">Estimativa por alto</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Competência por competência, com Selic</span></div>
-          <div class="tr"><span class="st"><i>4</i>Retifica as obrigações</span><span class="no">Retrabalho para o contador</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Feito pela Gades, junto com sua contabilidade</span></div>
-          <div class="tr"><span class="st"><i>5</i>Traz o dinheiro</span><span class="no">Pedido parado na Receita</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Compensação acompanhada até o caixa</span></div>
-        </div>
-        <p class="note">Os valores dependem do regime, da atividade e da documentação de cada empresa. O diagnóstico mostra o potencial real antes de qualquer contratação.</p>
-        <a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
-      </div>
-      <aside class="side rv">
-        <h3>5 anos</h3>
-        <p>É o prazo que a lei dá para pedir de volta o tributo pago a mais. A cada mês, uma competência antiga prescreve.</p>
-        <p class="k">Este mês prescreve</p>
-        <p id="svcComp">a competência de cinco anos atrás.</p>
-        <p class="k">O que fica com você</p>
-        <p>Aprovar o relatório e decidir seguir.</p>
-        <p class="ref">Art. 168 do CTN · Lei 9.430/1996, art. 74.</p>
-      </aside>
-    </div>
+    <div class="sh rv"><p class="eye">Soluções</p><h2 style="margin-top:14px">O que a Gades <span class="grad">faz por você</span></h2></div>
+    <div class="tabs rv" role="tablist" aria-label="Soluções da Gades"><button type="button" role="tab" id="t-recuperacao" aria-controls="recuperacao" aria-selected="true" tabindex="0">Recuperação</button><button type="button" role="tab" id="t-blindagem" aria-controls="blindagem" aria-selected="false" tabindex="-1">Blindagem</button><button type="button" role="tab" id="t-reforma" aria-controls="reforma" aria-selected="false" tabindex="-1">Reforma</button><button type="button" role="tab" id="t-simples" aria-controls="simples" aria-selected="false" tabindex="-1">Simples</button><button type="button" role="tab" id="t-folha" aria-controls="folha" aria-selected="false" tabindex="-1">Folha</button></div>
+    <div class="tp" role="tabpanel" id="recuperacao" aria-labelledby="t-recuperacao"><div><h3>Dinheiro de volta dos últimos 5 anos</h3><ul><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>PIS, Cofins, INSS e outros tributos pagos a mais</span></li><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Corrigido pela Selic, por compensação ou restituição</span></li><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Este mês prescreve <span id="svcComp">a competência de cinco anos atrás.</span></span></li></ul></div><a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="tp" role="tabpanel" id="blindagem" aria-labelledby="t-blindagem" hidden><div><h3>Corrigir antes que a Receita encontre</h3><ul><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Revisão das declarações com os cruzamentos do Fisco</span></li><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Autorregularização sem a multa de 75%</span></li><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Dossiê pronto para qualquer fiscalização</span></li></ul></div><a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="tp" role="tabpanel" id="reforma" aria-labelledby="t-reforma" hidden><div><h3>Sua empresa pronta para a CBS e o IBS</h3><ul><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Impacto em preço, margem e contratos</span></li><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Créditos conferidos antes da migração</span></li><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Sistema e notas ajustados para 2027</span></li></ul></div><a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="tp" role="tabpanel" id="simples" aria-labelledby="t-simples" hidden><div><h3>Fim do imposto pago duas vezes no DAS</h3><ul><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Monofásico e ICMS-ST separados corretamente</span></li><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>5 anos de volta com restituição</span></li><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>DAS certo daqui para a frente</span></li></ul></div><a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div><div class="tp" role="tabpanel" id="folha" aria-labelledby="t-folha" hidden><div><h3>Menos INSS todo mês</h3><ul><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Verbas indenizatórias fora da contribuição</span></li><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Base em decisões do STJ e do STF</span></li><li><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i><span>Economia mensal e 5 anos de volta</span></li></ul></div><a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
   </div>
 </section>
 
-<section class="svc s2" id="blindagem">
-  <div class="wrap">
-    <p class="eye rv">Blindagem fiscal · fiscalização 2026</p>
-    <h2 class="rv">A Blindagem Fiscal corrige as inconsistências antes que a Receita Federal encontre</h2>
-    <p class="sub rv">Revisamos EFD, ECF, DCTF e Simples com os mesmos cruzamentos que o Fisco vai usar. Quem se autorregulariza antes da intimação evita a multa de ofício.</p>
-    <div class="svc-g">
-      <div class="rv">
-        <div class="tbl">
-          <div class="tr th"><span>ETAPA</span><span>SEM A GADES</span><span>COM A GADES</span></div>
-          <div class="tr"><span class="st"><i>1</i>Revisa as escriturações</span><span class="no">Erro descoberto pela Receita</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>EFD, ECF e DCTF conferidas antes</span></div>
-          <div class="tr"><span class="st"><i>2</i>Confere fornecedores</span><span class="no">Crédito de nota irregular</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Cadeia de fornecedores verificada</span></div>
-          <div class="tr"><span class="st"><i>3</i>Corrige as diferenças</span><span class="no">Multa de ofício de 75%</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Autorregularização espontânea (art. 138 do CTN)</span></div>
-          <div class="tr"><span class="st"><i>4</i>Documenta tudo</span><span class="no">Retificação sem justificativa</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Dossiê técnico pronto para defesa</span></div>
-          <div class="tr"><span class="st"><i>5</i>Acompanha a situação</span><span class="no">Susto na intimação</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Situação fiscal monitorada</span></div>
-        </div>
-        <p class="note">A espontaneidade só vale antes do início do procedimento fiscal. Depois da intimação, a correção vem com multa.</p>
-        <a class="btn btn-gold" href="#analise">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
-      </div>
-      <aside class="side rv">
-        <h3>2026</h3>
-        <p>A Receita anunciou ações de conformidade em escala nacional: EFD-Contribuições, prejuízos fiscais, JCP, Lei do Bem e Simples.</p>
-        <p class="k">Quem espera a intimação</p>
-        <p>Perde a espontaneidade e é fiscalizado com multa de 75%.</p>
-        <p class="k">O que fica com você</p>
-        <p>A decisão sobre cada correção.</p>
-        <p class="ref">Art. 138 do CTN · Lei 9.430/1996, art. 44.</p>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section class="svc s3" id="reforma">
-  <div class="wrap">
-    <p class="eye rv">Reforma Tributária · em 2027 a CBS substitui PIS e COFINS</p>
-    <h2 class="rv">A Preparação para a Reforma mede o impacto da CBS e do IBS antes que ele chegue ao seu caixa</h2>
-    <p class="sub rv">Entre 2026 e 2033 sua empresa vai operar dois sistemas ao mesmo tempo. As decisões tomadas agora definem a carga tributária da próxima década.</p>
-    <div class="svc-g">
-      <div class="rv">
-        <div class="tbl">
-          <div class="tr th"><span>ETAPA</span><span>SEM A GADES</span><span>COM A GADES</span></div>
-          <div class="tr"><span class="st"><i>1</i>Mede o impacto</span><span class="no">Carga nova desconhecida</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Carga, preços e contratos simulados</span></div>
-          <div class="tr"><span class="st"><i>2</i>Audita o saldo credor</span><span class="no">Crédito sem lastro glosado</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Créditos conferidos antes da migração</span></div>
-          <div class="tr"><span class="st"><i>3</i>Ajusta ERP e notas</span><span class="no">Nota fiscal rejeitada</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Sistema parametrizado para CBS e IBS</span></div>
-          <div class="tr"><span class="st"><i>4</i>Enquadra o setor</span><span class="no">Regime específico por conta própria</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Enquadramento correto na DeRE</span></div>
-          <div class="tr"><span class="st"><i>5</i>Acompanha a transição</span><span class="no">Dois sistemas sem controle</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Revisão ano a ano até 2033</span></div>
-        </div>
-        <p class="note">O trabalho é feito junto com a TI e a contabilidade da sua empresa.</p>
-        <a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
-      </div>
-      <aside class="side rv">
-        <h3>2027</h3>
-        <p>A CBS substitui PIS e COFINS e começa a transição do IBS. Quem chegar sem diagnóstico corre risco de nota rejeitada, perda de créditos e preço errado.</p>
-        <p class="k">O que fica com você</p>
-        <p>As decisões de preço e de contrato, agora com números.</p>
-        <p class="ref">LC 214/2025 · EC 132/2023.</p>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section class="svc s4" id="simples">
-  <div class="wrap">
-    <p class="eye rv">Simples Nacional · monofásico e ICMS-ST</p>
-    <h2 class="rv">A Revisão do Simples para de cobrar no DAS o imposto que já foi pago na compra</h2>
-    <p class="sub rv">Quem revende produtos com PIS/COFINS monofásico ou ICMS-ST não deve pagar esses tributos de novo. Corrigimos o PGDAS-D e recuperamos os últimos 5 anos.</p>
-    <div class="svc-g">
-      <div class="rv">
-        <div class="tbl">
-          <div class="tr th"><span>ETAPA</span><span>SEM A GADES</span><span>COM A GADES</span></div>
-          <div class="tr"><span class="st"><i>1</i>Separa as receitas</span><span class="no">Tudo tributado no DAS</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Monofásico e ICMS-ST segregados no PGDAS-D</span></div>
-          <div class="tr"><span class="st"><i>2</i>Revisa os produtos</span><span class="no">NCM sem conferência</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Cadastro conferido item a item</span></div>
-          <div class="tr"><span class="st"><i>3</i>Recupera o passado</span><span class="no">Imposto pago duas vezes</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>5 anos de volta, com restituição</span></div>
-          <div class="tr"><span class="st"><i>4</i>Cruza o faturamento</span><span class="no">Cartão e PIX divergentes</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Conformidade conferida antes da Receita</span></div>
-          <div class="tr"><span class="st"><i>5</i>Corrige o futuro</span><span class="no">O erro se repete todo mês</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>DAS certo daqui para frente</span></div>
-        </div>
-        <p class="note">A restituição do Simples é eletrônica, direto no portal do Simples Nacional.</p>
-        <a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
-      </div>
-      <aside class="side rv">
-        <h3>Todo mês</h3>
-        <p>A maioria dos PGDAS-D é preenchida sem essa separação, e o imposto é pago de novo mês após mês.</p>
-        <p class="k">Para quem</p>
-        <p>Farmácias, mercados, conveniências, distribuidoras de bebidas, autopeças, pet shops e postos.</p>
-        <p class="k">O que fica com você</p>
-        <p>Nada além de liberar os arquivos.</p>
-        <p class="ref">LC 123/2006, art. 18, § 4º-A.</p>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section class="svc s5" id="folha">
-  <div class="wrap">
-    <p class="eye rv">Folha de pagamento · INSS patronal</p>
-    <h2 class="rv">A Revisão da Folha tira da conta do INSS as verbas que não remuneram o trabalho</h2>
-    <p class="sub rv">Aviso prévio indenizado, os 15 primeiros dias de afastamento por doença e outras verbas indenizatórias saem da base da contribuição patronal.</p>
-    <div class="svc-g">
-      <div class="rv">
-        <div class="tbl">
-          <div class="tr th"><span>ETAPA</span><span>SEM A GADES</span><span>COM A GADES</span></div>
-          <div class="tr"><span class="st"><i>1</i>Mapeia as rubricas</span><span class="no">Contribuição sobre tudo</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Verbas indenizatórias identificadas no eSocial</span></div>
-          <div class="tr"><span class="st"><i>2</i>Aplica as teses</span><span class="no">Tese sem respaldo</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Base em decisões do STJ e do STF</span></div>
-          <div class="tr"><span class="st"><i>3</i>Recupera o passado</span><span class="no">5 anos pagos a mais</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Valores corrigidos pela Selic</span></div>
-          <div class="tr"><span class="st"><i>4</i>Corrige o eSocial</span><span class="no">Guia maior que o devido</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Economia na folha todo mês</span></div>
-        </div>
-        <p class="note">Além do valor dos últimos 5 anos, a correção das rubricas gera economia recorrente.</p>
-        <a class="btn btn-gold" href="#analise">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
-      </div>
-      <aside class="side rv">
-        <h3>20%</h3>
-        <p>É a alíquota da contribuição patronal, que ainda soma RAT e terceiros. Cada verba excluída reduz a guia todo mês.</p>
-        <p class="k">Para quem</p>
-        <p>Empresas com muitos funcionários: indústria, saúde, vigilância, limpeza, call center e construção.</p>
-        <p class="k">O que fica com você</p>
-        <p>Aprovar as mudanças na folha.</p>
-        <p class="ref">Lei 8.212/1991, art. 22 · STJ, Tema 478.</p>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="plataforma">
+<section class="sec proc" id="como-funciona">
   <div class="wrap">
     <div class="sh rv">
-      <p class="eye">Plataforma Gades</p>
-      <h2 style="margin-top:14px">Assessoria com a precisão de um <span class="grad">software</span> e a atenção de um especialista</h2>
-      <p>A tecnologia faz a varredura. O especialista confere, define a tese e cuida da execução. Você acompanha tudo pelo painel.</p>
+      <p class="eye">Assessoria Gades</p>
+      <h2 style="margin-top:14px">Assessoria tributária para os <span class="grad">três tempos</span> da sua empresa</h2>
+      <p>Recuperar o que já passou, proteger o que está acontecendo e preparar o que vem. É o que a Gades faz por você, do diagnóstico ao dinheiro no caixa.</p>
     </div>
-    <div class="plat-g">
-      <div class="fl">
-        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg></span><div><b>Auditoria eletrônica</b><span>Cada nota fiscal e cada rubrica da folha conferidas contra a nossa base de teses.</span></div></div>
-        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg></span><div><b>Memória de cálculo</b><span>O relatório mostra como cada valor foi apurado, competência por competência.</span></div></div>
-        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-userck"/></svg></span><div><b>Revisão de especialista</b><span>Nenhum crédito sai sem conferência técnica e fundamento legal.</span></div></div>
-        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><div><b>Painel do cliente</b><span>Você acompanha o andamento e o valor recuperado a qualquer momento.</span></div></div>
-      </div>
-      <div class="rv">
-        <div class="bw" role="img" aria-label="Tela ilustrativa do painel do cliente Gades">
-          <div class="bw-h"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>app.gades.com.br</span></div>
-          <div class="bw-b">
-            <div class="bw-top"><b>Painel do cliente</b><span>Indústria Exemplo Ltda</span></div>
-            <div class="bw-k">
-              <div><small>Identificado</small><b>R$ 487.290,64</b></div>
-              <div><small>Recuperado</small><b style="color:#14774A">R$ 212.940,18</b></div>
-              <div><small>Em compensação</small><b style="color:#7E520A">R$ 151.060,10</b></div>
-            </div>
-            <div class="bw-t">
-              <div class="bw-r"><span>PIS/COFINS sobre insumos</span><span class="pi p-b">Relatório aprovado</span></div>
-              <div class="bw-r"><span>INSS sobre verbas indenizatórias</span><span class="pi p-q">Compensando</span></div>
-              <div class="bw-r"><span>Créditos sobre depreciação</span><span class="pi p-ok">Recuperado</span></div>
-              <div class="bw-r"><span>Due diligence de fornecedores</span><span class="pi p-n">Em análise</span></div>
-            </div>
-          </div>
-        </div>
-        <p class="cap">Tela ilustrativa</p>
-      </div>
+    <div class="ln" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div>
+    <div class="pg">
+      <div class="pc rv"><div class="vis"><div class="sq" id="sq"></div></div><p class="pk">Passado</p><h3>Recupero o passado</h3><p><b class="gl">60 competências.</b> Auditamos os últimos 5 anos, ainda dentro do prazo, e trazemos de volta o que foi pago a mais, corrigido pela Selic.</p></div>
+      <div class="pc rv"><div class="vis"><div class="cyc"><span class="cc">o mês</span><span class="pl">Audita</span><span class="pl">Valida</span><span class="pl">Corrige</span><span class="pl">Documenta</span></div></div><p class="pk">Presente</p><h3>Blindo o presente</h3><p><b class="gl">Fiscalização 2026.</b> Corrigimos as inconsistências antes da Receita, enquanto a autorregularização ainda afasta a multa de 75%.</p></div>
+      <div class="pc rv"><div class="vis"><div class="br3" id="br3"></div></div><p class="pk">Futuro</p><h3>Preparo o futuro</h3><p><b class="gl">2027 a 2033.</b> Medimos o impacto da CBS e do IBS e ajustamos sistemas e notas para a transição.</p></div>
+    </div>
+    <div class="quiz rv" id="quiz">
+      <div class="qz-l"><p class="eye">Diagnóstico rápido</p><h3>Descubra em 1 minuto onde sua empresa pode recuperar</h3><p>Duas perguntas e você vê as frentes com mais potencial para o seu perfil.</p></div>
+      <div class="qz-r" id="qzBox" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -1020,42 +893,61 @@ body{font-size:17.5px;line-height:1.68}
   </div>
 </section>
 
-<section class="sec" style="padding-top:10px" aria-label="Comece agora">
+<section class="sect" aria-label="Setores atendidos">
   <div class="wrap">
-    <div class="fin rv">
-      <div>
-        <h2>Sua empresa pagando só o que deve.</h2>
-        <div class="mini" aria-hidden="true">
-          <div class="bw-h"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
-          <div class="mb">
-            <div class="mr"><span>PIS/COFINS sobre insumos</span><span>R$ 224.153,70</span></div>
-            <div class="mr"><span>INSS verbas indenizatórias</span><span>R$ 151.060,10</span></div>
-            <div class="mr"><span>Total a recuperar · exemplo</span><span>R$ 487.290,64</span></div>
+    <div class="sh rv"><h2>Para empresas de todos os portes, <span class="grad">regimes e setores</span></h2></div>
+  </div>
+  <div class="marq"><div class="marq-t" id="marq"></div></div>
+  <div class="cta-c"><a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+</section>
+
+<section class="sec" id="plataforma">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eye">Plataforma Gades</p>
+      <h2 style="margin-top:14px">Assessoria com a precisão de um <span class="grad">software</span> e a atenção de um especialista</h2>
+      <p>A tecnologia faz a varredura. O especialista confere, define a tese e cuida da execução. Você acompanha tudo pelo painel.</p>
+    </div>
+    <div class="plat-g">
+      <div class="fl">
+        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg></span><div><b>Auditoria eletrônica</b><span>Cada nota fiscal e cada rubrica da folha conferidas contra a nossa base de teses.</span></div></div>
+        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg></span><div><b>Memória de cálculo</b><span>O relatório mostra como cada valor foi apurado, competência por competência.</span></div></div>
+        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-userck"/></svg></span><div><b>Revisão de especialista</b><span>Nenhum crédito sai sem conferência técnica e fundamento legal.</span></div></div>
+        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><div><b>Painel do cliente</b><span>Você acompanha o andamento e o valor recuperado a qualquer momento.</span></div></div>
+      </div>
+      <div class="rv">
+        <div class="bw" role="img" aria-label="Tela ilustrativa do painel do cliente Gades">
+          <div class="bw-h"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>app.gadesassessoria.com</span></div>
+          <div class="bw-b">
+            <div class="bw-top"><b>Painel do cliente</b><span>Empresa Exemplo Ltda</span></div>
+            <div class="bw-k">
+              <div><small>Identificado</small><b>R$ 487.290,64</b></div>
+              <div><small>Recuperado</small><b style="color:#14774A">R$ 212.940,18</b></div>
+              <div><small>Em compensação</small><b style="color:#7E520A">R$ 151.060,10</b></div>
+            </div>
+            <div class="bw-t">
+              <div class="bw-r"><span>PIS/COFINS sobre insumos</span><span class="pi p-b">Relatório aprovado</span></div>
+              <div class="bw-r"><span>INSS sobre verbas indenizatórias</span><span class="pi p-q">Compensando</span></div>
+              <div class="bw-r"><span>Créditos sobre depreciação</span><span class="pi p-ok">Recuperado</span></div>
+              <div class="bw-r"><span>Due diligence de fornecedores</span><span class="pi p-n">Em análise</span></div>
+            </div>
           </div>
         </div>
-      </div>
-      <div>
-        <p>A Gades cruza e analisa os dados fiscais da sua empresa, encontra o que foi pago a mais nos últimos 5 anos e cuida de tudo até o dinheiro voltar.</p>
-        <p>Sem software para aprender e sem tarefa extra para a sua equipe.</p>
-        <div class="acts">
-          <a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
-          <a class="btn btn-out" href="https://wa.me/5543000000000">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
-        </div>
+        <p class="cap">Tela ilustrativa</p>
       </div>
     </div>
   </div>
 </section>
 
-
-<section class="sec sup" id="acompanhamento">
+<section class="sec" id="conteudos" style="padding-top:20px">
   <div class="wrap">
-    <div class="sh rv"><p class="eye">Acompanhamento</p><h2 style="margin-top:14px">A Gades não deixa <span class="grad">você na mão</span></h2><p>Do diagnóstico ao dinheiro no caixa, sua empresa tem um time técnico ao lado.</p></div>
-    <div class="spg">
-      <div class="spc rv"><span class="spi"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span><b class="grad">Sem custo</b><h3>Diagnóstico completo</h3><p>Relatório com valores e fundamentos dos últimos 5 anos antes de qualquer contratação.</p></div>
-      <div class="spc rv"><span class="spi"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><b class="grad">Com seu contador</b><h3>Trabalho em parceria</h3><p>Sua contabilidade continua no comando. As retificações são feitas em conjunto, sem retrabalho.</p></div>
-      <div class="spc rv"><span class="spi"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><b class="grad">Até o caixa</b><h3>Acompanhamento completo</h3><p>Status de cada crédito, retificação e compensação no painel do cliente, a qualquer momento.</p></div>
+    <div class="sh rv"><p class="eye">Blog da Gades</p><h2 style="margin-top:14px">Novidades no <span class="grad">Blog</span></h2></div>
+    <div class="posts">
+      <a class="post rv" href="blog.html#cbs-11-3-por-cento-2027"><div class="thumb t1"><span class="tg">Reforma · TCU</span><span class="bt">BLOG</span><span class="art">11,3%</span></div><div class="pt"><h3>CBS de 11,3% em 2027: o que o número do TCU significa para a sua empresa</h3><span>LEIA COMPLETO ›</span></div></a>
+      <a class="post rv" href="blog.html#stf-credito-presumido-icms" style="transition-delay:.08s"><div class="thumb t2"><span class="tg">Notícias · STF</span><span class="bt">BLOG</span><span class="art">843</span></div><div class="pt"><h3>STF tira créditos presumidos de ICMS da base do PIS e da Cofins</h3><span>LEIA COMPLETO ›</span></div></a>
+      <a class="post rv" href="blog.html#pgfn-transacao-ate-janeiro" style="transition-delay:.16s"><div class="thumb t3"><span class="tg">PGFN · Dívidas</span><span class="bt">BLOG</span><span class="art">65%</span></div><div class="pt"><h3>Dívida com a União: transação da PGFN com descontos vai até 29 de janeiro</h3><span>LEIA COMPLETO ›</span></div></a>
     </div>
-    <div class="cta-c rv"><a class="btn btn-gold" href="#analise">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+    <div class="cta-c rv"><a class="btn btn-out" href="blog.html">Ver todas as matérias do blog <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
   </div>
 </section>
 
@@ -1076,45 +968,31 @@ body{font-size:17.5px;line-height:1.68}
   </div>
 </section>
 
-<section class="sec" id="conteudos" style="padding-top:20px">
+<section class="sec" style="padding-top:10px" aria-label="Comece agora">
   <div class="wrap">
-    <div class="sh rv"><p class="eye">Blog da Gades</p><h2 style="margin-top:14px">Novidades no <span class="grad">Blog</span></h2></div>
-    <div class="posts">
-      <a class="post rv" href="blog.html#stf-exclui-iss-pis-cofins"><div class="thumb t1"><span class="tg">Notícias · STF</span><span class="bt">BLOG</span><span class="art">6×5</span></div><div class="pt"><h3>STF tira o ISS da base do PIS e da Cofins: o que muda para quem presta serviços</h3><span>LEIA COMPLETO ›</span></div></a>
-      <a class="post rv" href="blog.html#cbs-2027-fim-pis-cofins" style="transition-delay:.08s"><div class="thumb t2"><span class="tg">Reforma Tributária</span><span class="bt">BLOG</span><span class="art">2027</span></div><div class="pt"><h3>Em janeiro começa a CBS: PIS e Cofins deixam de existir</h3><span>LEIA COMPLETO ›</span></div></a>
-      <a class="post rv" href="blog.html#simples-puro-ou-hibrido-2027" style="transition-delay:.16s"><div class="thumb t3"><span class="tg">Simples Nacional</span><span class="bt">BLOG</span><span class="art">20/12</span></div><div class="pt"><h3>Simples puro ou híbrido: ainda dá para rever a escolha do IBS e da CBS para 2027</h3><span>LEIA COMPLETO ›</span></div></a>
-    </div>
-    <div class="cta-c rv"><a class="btn btn-out" href="blog.html">Ver todas as matérias do blog <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
-  </div>
-</section>
-
-<section class="sec proc" id="como-funciona">
-  <div class="wrap">
-    <div class="sh rv">
-      <p class="eye">Assessoria Gades</p>
-      <h2 style="margin-top:14px">Assessoria tributária para os <span class="grad">três tempos</span> da sua empresa</h2>
-      <p>Recuperar o que já passou, proteger o que está acontecendo e preparar o que vem. É o que a Gades faz por você, do diagnóstico ao dinheiro no caixa.</p>
-    </div>
-    <div class="ln" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div>
-    <div class="pg">
-      <div class="pc rv"><div class="vis"><div class="sq" id="sq"></div></div><p class="pk">Passado</p><h3>Recupero o passado</h3><p><b class="gl">60 competências.</b> Auditamos os últimos 5 anos, ainda dentro do prazo, e trazemos de volta o que foi pago a mais, corrigido pela Selic.</p></div>
-      <div class="pc rv"><div class="vis"><div class="cyc"><span class="cc">o mês</span><span class="pl">Audita</span><span class="pl">Valida</span><span class="pl">Corrige</span><span class="pl">Documenta</span></div></div><p class="pk">Presente</p><h3>Blindo o presente</h3><p><b class="gl">Fiscalização 2026.</b> Corrigimos as inconsistências antes da Receita, enquanto a autorregularização ainda afasta a multa de 75%.</p></div>
-      <div class="pc rv"><div class="vis"><div class="br3" id="br3"></div></div><p class="pk">Futuro</p><h3>Preparo o futuro</h3><p><b class="gl">2027 a 2033.</b> Medimos o impacto da CBS e do IBS e ajustamos sistemas e notas para a transição.</p></div>
-    </div>
-    <div class="quiz rv" id="quiz">
-      <div class="qz-l"><p class="eye">Diagnóstico rápido</p><h3>Descubra em 1 minuto onde sua empresa pode recuperar</h3><p>Duas perguntas e você vê as frentes com mais potencial para o seu perfil.</p></div>
-      <div class="qz-r" id="qzBox" aria-live="polite"></div>
+    <div class="fin rv">
+      <div>
+        <h2>Sua empresa pagando só o que deve.</h2>
+        <div class="mini" aria-hidden="true">
+          <div class="bw-h"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+          <div class="mb">
+            <div class="mr"><span>PIS/COFINS sobre insumos</span><span>R$ 224.153,70</span></div>
+            <div class="mr"><span>INSS verbas indenizatórias</span><span>R$ 151.060,10</span></div>
+            <div class="mr"><span>Total a recuperar · exemplo</span><span>R$ 487.290,64</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p>A Gades cruza e analisa os dados fiscais da sua empresa, encontra o que foi pago a mais nos últimos 5 anos e cuida de tudo até o dinheiro voltar.</p>
+        <p>Sem software para aprender e sem tarefa extra para a sua equipe.</p>
+        <div class="acts">
+          <a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <a class="btn btn-out" href="https://wa.me/5543999016496">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-
-<section class="topics" aria-label="Assuntos do blog">
-  <div class="wrap">
-    <p class="eye">Assuntos do <a href="blog.html" style="text-decoration:underline">blog</a></p>
-    <div class="tchips"><a href="blog.html#tese-do-seculo-ainda-da">Recuperação tributária</a><a href="blog.html#autorregularizacao-antes-da-multa">Blindagem fiscal</a><a href="blog.html#cbs-2027-fim-pis-cofins">Reforma Tributária</a><a href="blog.html#ano-de-teste-cbs-ibs-2026">CBS e IBS</a><a href="blog.html#simples-puro-ou-hibrido-2027">Simples Nacional</a><a href="blog.html#monofasico-simples-nacional">Monofásico</a><a href="blog.html#stf-exclui-iss-pis-cofins">ISS fora do PIS/Cofins</a><a href="blog.html#inss-verbas-indenizatorias">INSS sobre a folha</a><a href="blog.html#creditos-de-insumos-pis-cofins">Créditos de insumos</a><a href="blog.html#grupos-economicos-na-reforma">Grupos econômicos</a><a href="blog.html#prazo-de-5-anos">Compensação e PER/DCOMP</a></div>
-  </div>
-</section>
-
 </main>
 
 <footer class="ft">
@@ -1123,17 +1001,17 @@ body{font-size:17.5px;line-height:1.68}
       <div>
         <a class="logo" href="#inicio" aria-label="Gades, voltar ao início"><svg width="34" height="34" aria-hidden="true"><use href="#mkt"/></svg><span class="wm"><b>GADES</b><small>ASSESSORIA TRIBUTÁRIA</small></span></a>
         <p>Assessoria em recuperação tributária e inteligência fiscal para empresas.</p>
-        <p class="addr">[Endereço]<br>Londrina · PR · [CEP]<br>(43) 0000-0000<br>contato@gades.com.br</p>
+        <p class="addr">Av. Higienópolis, 210 · Sala 1902<br>Centro · Londrina · PR<br>(43) 99901-6496<br>contato@gadesassessoria.com</p>
         <div class="soc">
           <a href="#topo" aria-label="LinkedIn da Gades"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a>
           <a href="#topo" aria-label="YouTube da Gades"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg></a>
           <a href="#topo" aria-label="Instagram da Gades"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a>
-          <a href="https://wa.me/5543000000000" aria-label="WhatsApp da Gades"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a>
+          <a href="https://wa.me/5543999016496" aria-label="WhatsApp da Gades"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a>
         </div>
       </div>
       <div><h4>Soluções</h4><ul><li><a href="#recuperacao">Para recuperar créditos</a></li><li><a href="#blindagem">Para blindar a empresa em 2026</a></li><li><a href="#reforma">Para a Reforma Tributária</a></li><li><a href="#simples">Para o Simples Nacional</a></li><li><a href="#folha">Para a folha de pagamento</a></li><li><a href="#frentes"><b>Ver todas as soluções</b></a></li></ul></div>
       <div><h4>Conteúdos</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="#historias">Atendimento a grandes grupos</a></li><li><a href="#duvidas">Perguntas frequentes</a></li></ul></div>
-      <div><h4>Já sou cliente</h4><ul><li><a href="#topo">Entrar no painel</a></li><li><a href="https://wa.me/5543000000000">Falar com meu especialista</a></li></ul><h4 style="margin-top:26px">Empresa</h4><ul><li><a href="#topo">Quem somos</a></li><li><a href="#analise">Agendar análise</a></li><li><a href="#topo">Trabalhe conosco</a></li></ul></div>
+      <div><h4>Já sou cliente</h4><ul><li><a href="#topo">Entrar no painel</a></li><li><a href="https://wa.me/5543999016496">Falar com meu especialista</a></li></ul><h4 style="margin-top:26px">Empresa</h4><ul><li><a href="#topo">Quem somos</a></li><li><a href="#analise">Agendar análise</a></li><li><a href="#topo">Trabalhe conosco</a></li></ul></div>
       <div><h4>Legal e privacidade</h4><ul><li><a href="#topo">Política de privacidade</a></li><li><a href="#topo">Termos de uso</a></li><li><a href="#topo">LGPD</a></li></ul></div>
     </div>
     <div class="legal"><span>© <span id="yr">2026</span> Gades Assessoria Tributária · CNPJ [00.000.000/0001-00] · Todos os direitos reservados</span></div>
@@ -1142,9 +1020,9 @@ body{font-size:17.5px;line-height:1.68}
 
 <nav class="bbar" aria-label="Contato rápido">
   <span class="lbl">Fale com a gente:</span>
-  <a class="tel" href="tel:+554300000000"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligue para</a>
+  <a class="tel" href="tel:+5543999016496"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligar</a>
   <a class="sup" href="#duvidas"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Dúvidas</a>
-  <a class="wa" href="https://wa.me/5543000000000"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Especialista</a>
+  <a class="wa" href="https://wa.me/5543999016496"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Especialista</a>
 </nav>
 
 <div class="cpanel" id="cpanel" role="dialog" aria-label="Análise gratuita" hidden>
@@ -1250,13 +1128,31 @@ function q2(){box.innerHTML=`<p class="qs">Pergunta 2 de 2</p><h4>Qual é o seto
 function res(st){box.innerHTML=`<p class="qs">Resultado · ${reg} · ${st}</p><h4>Onde sua empresa tem mais potencial</h4><ul>${REC[reg].map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin-top:12px;font-size:13.5px;color:#4A4740">${SET[st]}</p><div class="qf"><button class="qb" type="button" data-restart>Refazer</button><a class="btn btn-gold btn-sm" href="#analise">Próxima etapa →</a></div>`}
 box.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){reg=r.dataset.r;q2();return}const st=e.target.closest('[data-s]');if(st){res(st.dataset.s);return}if(e.target.closest('[data-back]')||e.target.closest('[data-restart]'))q1()});
 q1()})();
+
+/* ---------- carrossel do topo ---------- */
+(function(){const sl=[...document.querySelectorAll('#hs .sl')],dt=[...document.querySelectorAll('.dots button')];if(!sl.length)return;let i=0,t=null;
+function go(n){i=(n+sl.length)%sl.length;sl.forEach((s,k)=>{const on=k===i;s.classList.toggle('on',on);s.setAttribute('aria-hidden',String(!on));s.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1)});dt.forEach((d,k)=>d.setAttribute('aria-selected',String(k===i)))}
+function play(){if(reduce)return;clearInterval(t);t=setInterval(()=>go(i+1),6500)}
+dt.forEach((d,k)=>d.addEventListener('click',()=>{go(k);play()}));
+$('#hsP').addEventListener('click',()=>{go(i-1);play()});$('#hsN').addEventListener('click',()=>{go(i+1);play()});
+const h=$('#inicio');h.addEventListener('mouseenter',()=>clearInterval(t));h.addEventListener('mouseleave',play);h.addEventListener('focusin',()=>clearInterval(t));
+let x0=null;h.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});h.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play()}x0=null});
+h.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(i+1);play()}if(e.key==='ArrowLeft'){go(i-1);play()}});
+play()})();
+
+/* ---------- abas de soluções ---------- */
+(function(){const ids=['recuperacao','blindagem','reforma','simples','folha'],tb=[...document.querySelectorAll('.sol [role=tab]')];if(!tb.length)return;
+function sel(id,focus){tb.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;if(on&&focus)t.focus()});ids.forEach(i=>{const p=document.getElementById(i);if(p)p.hidden=i!==id})}
+tb.forEach((t,k)=>{t.addEventListener('click',()=>sel(t.getAttribute('aria-controls')));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(k+(e.key==='ArrowRight'?1:-1)+tb.length)%tb.length;sel(tb[n].getAttribute('aria-controls'),true)}})});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!ids.includes(id))return;e.preventDefault();sel(id);document.getElementById('solucoes').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+const h=location.hash.slice(1);if(ids.includes(h)){sel(h);setTimeout(()=>document.getElementById('solucoes').scrollIntoView(),50)}})();
 /* ---------- prazo de prescrição pela data de hoje ---------- */
 (function(){const now=new Date(),comp=new Date(now.getFullYear()-5,now.getMonth(),1),mes=comp.toLocaleDateString('pt-BR',{month:'long'});
   $('#svcComp').textContent=`a competência de ${mes} de ${comp.getFullYear()}.`;$('#yr').textContent=now.getFullYear()})();
 
 /* ---------- animações de entrada ---------- */
 function countTo(el,to,dur,fmt){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/dur);el.textContent=fmt(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-if(!reduce)setTimeout(()=>countTo($('#tot'),487290.64,1800,brl),300);
+
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');io.unobserve(t);if(t.id==='chat')startChat()}),{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
 $$('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 
