@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="pt-BR" >
+<script>try{var t=localStorage.getItem("gades-tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gades — Preto, branco e dourado</title>
+<meta name="description" content="A Gades audita os últimos 5 anos da sua empresa, recupera o imposto pago a mais, protege seu negócio da fiscalização de 2026 e prepara sua operação para a Reforma Tributária. Análise gratuita.">
+<meta name="theme-color" content="#070A12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Familjen+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --night:#07041A;--night2:#0B0726;--panel:#120D33;--panel2:#1C1648;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);
+  --tx:#FFFFFF;--tx2:#C9C8E6;--tx3:#9D9BC4;
+  --gold:#FEC008;--champ:#4FE0EE;
+  --ink:#0E1424;--ink2:#4A5263;--sand:#F7F4EE;--bd:#E7E0D2;
+  --max:1160px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--tx);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:54px}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-family:'Familjen Grotesk','Manrope',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08}
+p{margin:0}
+section{scroll-margin-top:72px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.grad{background:linear-gradient(90deg,#7DB7FF 0%,#A98BFF 50%,#F08BD0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eye{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--champ)}
+.sh{text-align:center;max-width:820px;margin:0 auto}
+.sh h2{font-size:clamp(2rem,3.9vw,2.95rem)}
+.sh p{margin-top:16px;font-size:clamp(1rem,1.4vw,1.15rem);color:var(--tx2)}
+.sec{padding:110px 0}
+.center{text-align:center}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;border:0;cursor:pointer;white-space:nowrap;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,border-color .25s,color .25s}
+.btn .ico{width:18px;height:18px;stroke-width:2.4;transition:transform .25s var(--ease)}
+.btn:hover .ico{transform:translateX(3px)}
+.btn-gold{background:#FEC008;color:#050634;box-shadow:0 10px 26px -8px rgba(254,192,8,.6)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(254,192,8,.75);background:#FFCB2E}
+.btn-out{border:1.5px solid rgba(255,255,255,.4);color:#fff;background:transparent}
+.btn-out:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-sm{min-height:42px;padding:0 20px;font-size:14px}
+.cta-c{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:40px}
+:focus-visible{outline:2px solid var(--champ);outline-offset:3px;border-radius:10px}
+
+/* cabeçalho branco */
+.hdr{position:sticky;top:0;z-index:80;background:#fff;color:var(--ink);transition:box-shadow .3s}
+.hdr.scrolled{box-shadow:0 10px 30px -18px rgba(7,10,18,.45)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:21px;letter-spacing:.04em}
+.logo small{font-size:8.5px;letter-spacing:.27em;margin-top:6px;font-weight:700;color:#4B3BE0}
+.nav{display:flex;align-items:center;gap:24px}
+.nav .lk{white-space:nowrap;font-size:14.5px;font-weight:600;color:#050634;padding:6px 0;transition:color .2s}
+.nav .lk:hover{color:#4B3BE0}
+.nav .acc{display:inline-flex;align-items:center;gap:7px}
+.nav .acc .ico{width:17px;height:17px}
+.nav .btn{min-height:44px;padding:0 20px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid #E1E4EC;background:#fff;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+@media(max-width:1060px){
+  .burger{display:inline-flex}
+  .nav{position:absolute;top:72px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;background:#fff;border:1px solid #E5E7EE;border-radius:20px;box-shadow:0 30px 60px -24px rgba(7,10,18,.5);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s}
+  .nav.open{opacity:1;visibility:visible;transform:none}
+  .nav .lk{padding:15px 0;border-bottom:1px solid #EEF0F4;font-size:16.5px}
+  .nav .btn{margin-top:16px;min-height:52px}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:84px 0 110px;background:radial-gradient(700px 520px at 8% 100%,rgba(150,60,220,.42),transparent 62%),radial-gradient(760px 560px at 90% 20%,rgba(60,50,240,.35),transparent 62%),linear-gradient(180deg,#0B0630,#1A0E4A)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000,transparent 80%)}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:999px;background:rgba(5,6,52,.6);border:1px solid var(--line2);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.badge i{display:none}
+.hero .eye{margin-top:22px;display:block;color:#6FB8FF}
+.hero h1{font-size:clamp(2.5rem,5vw,4.1rem);margin-top:14px;line-height:1.04;letter-spacing:-.03em}
+.hero .lead{margin-top:22px;font-size:clamp(1.02rem,1.4vw,1.15rem);color:var(--tx2);max-width:580px}
+.hero .lead strong{color:#fff;font-weight:700}
+.hero .cta{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:32px}
+.fn{margin-top:16px;font-size:13.5px;color:#fff;font-weight:600;max-width:460px}
+@media(max-width:1020px){.hero-g{grid-template-columns:1fr}.hero{padding:64px 0 90px}}
+
+/* colagem do hero */
+.hc{position:relative;height:540px;width:100%;max-width:540px;justify-self:end}
+.hc .glow{position:absolute;inset:12% 4% 4% 14%;background:radial-gradient(closest-side,rgba(120,90,255,.45),transparent);filter:blur(20px)}
+.win{position:absolute;left:0;top:110px;width:82%;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.85);z-index:1}
+.win-h{height:36px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#F1F3F8;border-bottom:1px solid #E3E6EE;font-size:11.5px;color:#6B7385;font-weight:600}
+.win-h i{width:10px;height:10px;border-radius:50%}
+.win-h span{margin-left:8px}
+.win-b{padding:14px 16px 16px}
+.win-t b{display:block;font-size:14px;font-weight:800}
+.win-t small{display:block;font-size:11.5px;color:#6B7385}
+.wr{display:grid;grid-template-columns:1.55fr .75fr 1fr .95fr;gap:8px;align-items:center;font-size:11.5px;padding:9px 0;border-bottom:1px solid #EEF0F5}
+.wr.th{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#8A92A3;margin-top:8px}
+.wr .v{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.pi{justify-self:start;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px}
+.p-ok{background:#E5F6EE;color:#14774A}.p-q{background:#FFF2D6;color:#7E520A}.p-b{background:#E8EEFF;color:#2D4AB0}.p-n{background:#EEF0F4;color:#555D6E}
+.wtot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#EEF0FF,#E4DBFF);color:#2A22B5}
+.wtot small{font-size:11.5px;font-weight:700}
+.wtot b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.kp{position:absolute;right:0;top:0;width:200px;border-radius:18px;padding:16px;background:rgba(255,255,255,.96);color:#050634;border:0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 30px 60px -28px rgba(0,0,0,.9);z-index:2}
+.kp p{font-size:12px;font-weight:700;color:#4A4A72}
+.dn{width:96px;height:96px;border-radius:50%;margin:12px auto 10px;background:conic-gradient(#3B32F5 0 46%,#A15BFF 46% 77%,#F08BD0 77% 100%);display:grid;place-items:center}
+.dn div{width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;color:#050634;text-align:center;line-height:1.2}
+.lgd{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#4A4A72}
+.lgd div{display:flex;align-items:center;gap:7px}
+.lgd i{width:8px;height:8px;border-radius:50%}
+.lgd b{margin-left:auto;color:#050634}
+.ag{position:absolute;right:0;bottom:0;width:272px;display:flex;gap:12px;align-items:flex-start;background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 30px 60px -26px rgba(0,0,0,.85);z-index:2}
+.ag .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7DB7FF,#A98BFF,#F08BD0);display:grid;place-items:center;color:#050634;flex:none}
+.ag b{font-size:13px;font-weight:800;display:block}
+.ag small{font-size:11px;color:#6B7385;font-weight:600;margin-left:4px}
+.ag p{font-size:12.8px;line-height:1.45;color:#2A3142;margin-top:3px}
+.chx{position:absolute;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 8px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;box-shadow:0 16px 30px -14px rgba(0,0,0,.7);z-index:3;animation:float 6s ease-in-out infinite}
+.chx i{width:24px;height:24px;border-radius:50%;background:#1FA463;color:#fff;display:grid;place-items:center}
+.chx i .ico{width:14px;height:14px;stroke-width:3}
+.chx.a{left:-18px;top:84px}
+.chx.b{left:28px;bottom:26px;animation-delay:-3s}
+.coin{position:absolute;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#7A5517;background:radial-gradient(circle at 34% 28%,#FFF4CF 0%,#F6D27A 24%,#E2AC4A 52%,#B9852F 78%,#8F6219 100%);box-shadow:0 5px 0 #8A5E17,0 18px 26px -6px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.55);z-index:3;animation:float 7s ease-in-out infinite}
+.coin::before{content:"";position:absolute;inset:16%;border-radius:50%;border:2px solid rgba(122,85,23,.35)}
+.coin.c1{width:74px;height:74px;font-size:20px;right:212px;top:26px;transform:rotate(-12deg)}
+.coin.c2{width:58px;height:58px;font-size:16px;right:22px;top:300px;animation-delay:-2s}
+.coin.c3{width:40px;height:40px;font-size:12px;left:52px;top:8px;filter:blur(1.2px);opacity:.9;animation-delay:-4s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media(max-width:1020px){.hc{justify-self:center;margin-top:8px}}
+@media(max-width:640px){
+  .hc{height:auto;display:flex;flex-direction:column;gap:14px}
+  .hc .win,.hc .kp,.hc .ag{position:relative;inset:auto;width:100%}
+  .hc .kp{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
+  .hc .kp p{grid-column:1/-1}.hc .dn{margin:4px 0}
+  .hc .chx,.hc .coin,.hc .glow{display:none}
+}
+
+/* faixas inclinadas */
+.ribs{position:relative;overflow:hidden;padding:26px 0 46px;margin-top:-34px;z-index:2}
+.rib{display:flex;width:112%;margin-left:-6%;height:54px;align-items:center;overflow:hidden;font-weight:800;font-size:17px;white-space:nowrap}
+.rib.r1{background:#0E0A2A;color:#fff;transform:rotate(-2.2deg);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.rib.r2{background:linear-gradient(90deg,#7DB7FF,#B49CFF 50%,#F49AD2);color:#050634;transform:rotate(1.3deg);margin-top:-6px}
+.rib-t{display:flex;width:max-content;animation:mq 34s linear infinite}
+.rib.r2 .rib-t{animation-direction:reverse;animation-duration:38s}
+.rib-s{display:flex;gap:28px;padding-right:28px}
+.rib-s span{display:inline-flex;align-items:center;gap:28px}
+.rib-s span::after{content:"✦";font-size:14px;opacity:.8}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* bento de frentes */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:52px}
+.bx{position:relative;overflow:hidden;border-radius:26px;padding:28px 28px 24px;min-height:250px;display:flex;flex-direction:column;color:#fff;background:var(--bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.bx:hover{transform:translateY(-5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 30px 60px -30px rgba(0,0,0,.9)}
+.bx::after{content:"";position:absolute;right:-70px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.bx:nth-child(1),.bx:nth-child(2){grid-column:span 3}
+.bx:nth-child(n+3){grid-column:span 2}
+.bx .lb{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.9;max-width:68%}
+.bx .nb{position:absolute;top:20px;right:26px;font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.bx h3{font-size:clamp(1.3rem,2vw,1.6rem);margin-top:14px;max-width:88%;line-height:1.15}
+.bx p{margin-top:8px;font-size:15px;opacity:.88;max-width:92%}
+.bx .go{margin-top:auto;padding-top:18px;font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:6px;align-self:flex-start}
+.bx .go .ico{width:16px;height:16px;stroke-width:2.6}
+.bx.dk{color:#1A1405}
+.bx.dk::after{background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%)}
+.bento-f{text-align:center;margin-top:36px;color:var(--tx2);font-weight:600}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bx:nth-child(n){grid-column:span 1}.bx:last-child{grid-column:span 2}}
+@media(max-width:600px){.bento{grid-template-columns:1fr}.bx:nth-child(n),.bx:last-child{grid-column:span 1}}
+
+/* setores */
+.sect{padding:90px 0 100px;background:var(--night);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.marq{margin-top:40px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq-t{display:flex;width:max-content;animation:mq 46s linear infinite}
+.marq:hover .marq-t{animation-play-state:paused}
+.marq-s{display:flex;gap:14px;padding-right:14px}
+.sc{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 22px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--tx2);font-weight:600;font-size:15.5px;white-space:nowrap}
+.sc .ico{color:#A98BFF}
+
+/* seções de serviço */
+.svc{position:relative;padding:110px 0;color:#fff;background:radial-gradient(800px 500px at 100% 100%,rgba(255,255,255,.07),transparent 70%),linear-gradient(160deg,var(--a),var(--b))}
+.svc h2{font-size:clamp(1.9rem,3.6vw,2.85rem);margin-top:16px;max-width:780px}
+.svc .sub{margin-top:16px;font-size:clamp(1rem,1.4vw,1.15rem);color:rgba(255,255,255,.84);max-width:720px}
+.svc-g{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px;margin-top:44px;align-items:start}
+.tbl{border-radius:22px;overflow:hidden;background:rgba(5,6,52,.22);border:1px solid rgba(255,255,255,.14)}
+.tr{display:grid;grid-template-columns:1.1fr 1fr 1.25fr;gap:16px;align-items:center;padding:17px 22px;border-top:1px solid rgba(255,255,255,.1)}
+.tr.th{border-top:0;background:rgba(5,6,52,.28);font-size:11.5px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.78);padding:14px 22px}
+.st{display:flex;align-items:center;gap:12px;font-weight:700}
+.st i{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;background:#1B1660;border:1px solid rgba(255,255,255,.25)}
+.no{color:rgba(255,255,255,.66);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.45)}
+.yes{display:flex;align-items:center;gap:10px;font-weight:700}
+.yes i{width:22px;height:22px;border-radius:50%;flex:none;background:#22D3EE;color:#050634;display:grid;place-items:center}
+.yes i .ico{width:13px;height:13px;stroke-width:3.4}
+.note{margin-top:16px;font-size:13.5px;color:rgba(255,255,255,.72);max-width:640px}
+.svc .btn{margin-top:30px}
+.side{border-radius:22px;padding:30px;background:rgba(5,6,52,.22);border:1px solid rgba(255,255,255,.14)}
+.side h3{font-size:clamp(2rem,3.4vw,2.6rem)}
+.side p{margin-top:10px;color:rgba(255,255,255,.88)}
+.side .k{margin-top:24px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--champ)}
+.side .k+p{margin-top:6px}
+.s1{--a:#5450F5;--b:#4A46EE}.s2{--a:#8A3FEA;--b:#7B33E0}.s3{--a:#1A6FDB;--b:#1663D0}.s4{--a:#2D25F5;--b:#2A22E8}.s5{--a:#8A3FEA;--b:#7B33E0}
+@media(max-width:900px){.svc-g{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .tr{grid-template-columns:1fr;gap:8px;padding:18px}
+  .tr.th{display:none}
+  .no{text-decoration:none}
+  .no::before{content:"Sem a Gades: ";font-weight:700;color:rgba(255,255,255,.8)}
+}
+
+/* plataforma */
+.plat-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;margin-top:56px}
+.fl{display:flex;flex-direction:column;gap:14px}
+.fc{display:flex;gap:16px;padding:20px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.fc .fi{width:52px;height:52px;border-radius:15px;flex:none;display:grid;place-items:center;background:linear-gradient(140deg,#7DB7FF,#A98BFF 55%,#F08BD0);color:#050634;box-shadow:0 10px 24px -12px rgba(169,139,255,.8)}
+.fc b{display:block;font-size:17.5px;font-weight:800}
+.fc span{display:block;margin-top:4px;font-size:15px;color:var(--tx2)}
+.bw{border-radius:18px;overflow:hidden;background:#F6F7FB;color:var(--ink);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 100px -40px rgba(120,90,255,.7),0 40px 80px -40px rgba(0,0,0,.9)}
+.bw-h{height:40px;display:flex;align-items:center;gap:7px;padding:0 16px;background:#E9ECF3;border-bottom:1px solid #DDE1EA}
+.bw-h i{width:11px;height:11px;border-radius:50%}
+.bw-h span{margin:0 auto;font-size:12px;color:#6B7385;background:#fff;border-radius:8px;padding:3px 40px;font-weight:600}
+.bw-b{padding:22px}
+.bw-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bw-top b{font-size:17px;font-weight:800}
+.bw-top span{font-size:12.5px;font-weight:700;border:1px solid #DDE1EA;background:#fff;border-radius:10px;padding:7px 12px;color:#2A3142}
+.bw-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.bw-k div{background:#fff;border:1px solid #E6E9F0;border-radius:14px;padding:12px 14px}
+.bw-k small{display:block;font-size:11.5px;color:#6B7385;font-weight:600}
+.bw-k b{display:block;font-size:clamp(13px,1.35vw,17px);font-weight:800;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bw-t{margin-top:16px;background:#fff;border:1px solid #E6E9F0;border-radius:14px;padding:6px 16px}
+.bw-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #EEF0F5;font-size:13px;font-weight:600}
+.bw-r:last-child{border-bottom:0}
+.cap{margin-top:12px;font-size:12.5px;color:var(--tx3);text-align:right}
+@media(max-width:940px){.plat-g{grid-template-columns:1fr}}
+
+/* razões */
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:52px}
+.wc{border-radius:24px;padding:30px;min-height:172px;background:var(--bg);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.wc b{display:block;font-size:clamp(1.8rem,3vw,2.35rem);font-weight:800;letter-spacing:-.025em;line-height:1.08}
+.wc span{display:block;margin-top:10px;font-size:15.5px;opacity:.9}
+.wc.dk{color:#1A1405}
+@media(max-width:860px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wg{grid-template-columns:1fr}}
+
+/* processo */
+.proc{background:radial-gradient(800px 360px at 50% 0%,rgba(110,80,255,.28),transparent 70%),var(--night)}
+.ln{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:52px 0 22px}
+.ln::before{content:"";position:absolute;left:16.6%;right:16.6%;top:50%;height:2px;background:linear-gradient(90deg,#F08BD0,#A98BFF 50%,#7DB7FF)}
+.ln span{position:relative;justify-self:center;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--night);border:2px solid #C9B6FF;border-color:rgba(255,255,255,.55)}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pc{border-radius:24px;padding:20px 20px 26px;background:linear-gradient(180deg,#140E3A,#0B0726);border:1px solid rgba(150,130,255,.45)}
+.vis{height:176px;border-radius:16px;background:#1A1446;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
+.pc h3{font-size:20px;margin-top:20px}
+.pc p{margin-top:8px;font-size:15px;color:var(--tx2)}
+.sq{display:grid;grid-template-columns:repeat(12,14px);gap:6px}
+.sq i{width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,#7DB7FF,#F08BD0)}
+.vis small{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:11.5px;color:var(--tx3);font-weight:600}
+.cyc{position:relative;width:270px;height:140px}
+.cyc::before{content:"";position:absolute;inset:14px 40px;border-radius:50%;border:1.5px dashed rgba(169,139,255,.55)}
+.cyc .cc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#5B50F5,#A15BFF);color:#fff;font-weight:800;font-size:12.5px;box-shadow:0 0 0 8px rgba(120,90,255,.2)}
+.cyc .pl{position:absolute;width:104px;height:36px;border-radius:999px;display:grid;place-items:center;font-size:13px;font-weight:800;background:#0B0726;border:1.5px solid rgba(125,183,255,.8)}
+.cyc .pl:nth-child(2){left:0;top:4px}.cyc .pl:nth-child(3){right:0;top:4px;border-color:rgba(154,169,255,.8)}
+.cyc .pl:nth-child(4){left:0;bottom:4px;border-color:rgba(154,169,255,.8)}.cyc .pl:nth-child(5){right:0;bottom:4px;border-color:rgba(95,211,161,.8)}
+.br3{display:flex;align-items:flex-end;gap:12px;height:118px;margin-bottom:18px}
+.br3 i{width:24px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#F08BD0,#7B5BFF)}
+@media(max-width:900px){.ln{display:none}.pg{grid-template-columns:1fr}}
+
+/* análise + chat */
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split .l{background:linear-gradient(160deg,#5450F5,#3B32E8);color:#fff;padding:110px 64px 110px max(24px,calc((100vw - var(--max))/2 + 24px));display:flex;flex-direction:column;justify-content:center}
+.split .r{background:radial-gradient(600px 420px at 70% 20%,rgba(150,60,220,.3),transparent 70%),var(--night);padding:80px max(24px,calc((100vw - var(--max))/2 + 24px)) 80px 64px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.split .eye{color:#4FE0EE}
+.split h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-top:16px}
+.split s{color:rgba(255,255,255,.6);text-decoration-thickness:3px;font-weight:600}
+.cred{background:linear-gradient(90deg,#FFE27A,#FEC008);-webkit-background-clip:text;background-clip:text;color:transparent}
+.split .l p{margin-top:18px;font-size:18px;color:rgba(255,255,255,.88);max-width:480px}
+.checks{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px}
+.checks li{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;color:#fff}
+.ck{width:26px;height:26px;border-radius:50%;background:#22D3EE;display:grid;place-items:center;color:#050634;flex:none}
+.ck .ico{width:15px;height:15px;stroke-width:3}
+@media(max-width:900px){.split{grid-template-columns:1fr}.split .l{padding:80px 24px}.split .r{padding:56px 16px 72px}}
+.chat{width:100%;max-width:470px;border-radius:26px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 40px 90px -40px rgba(0,0,0,.9);overflow:hidden;display:flex;flex-direction:column}
+.chat-h{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.chat-h .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#7DB7FF,#A98BFF,#F08BD0);display:grid;place-items:center;color:#050634;flex:none}
+.chat-h b{font-size:16px;font-weight:800;display:block;line-height:1.2}
+.chat-h small{font-size:13px;color:#7ADBAE;display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.chat-h small::before{content:"";width:7px;height:7px;border-radius:50%;background:#3FB984}
+.chat-b{height:390px;overflow-y:auto;padding:22px 18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.45;animation:pop .35s var(--ease) both}
+.msg.bot{background:var(--panel2);color:#EDE8DE;border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:#FEC008;color:#050634;border-bottom-right-radius:6px;align-self:flex-end;font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.typing{display:inline-flex;gap:5px;padding:16px 18px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8A93A0;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.qr{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-end;justify-content:flex-end;max-width:94%;animation:pop .35s var(--ease) both}
+.qr button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(169,139,255,.7);background:transparent;color:#fff;cursor:pointer;font-size:14px;font-weight:600;transition:background .2s}
+.qr button:hover{background:rgba(169,139,255,.18)}
+.chat-f{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);background:#0B0726}
+.chat-f label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.chat-f input{flex:1;min-width:0;height:50px;border-radius:14px;border:1px solid var(--line2);background:var(--night);color:#fff;padding:0 16px;font:inherit;font-size:16px}
+.chat-f input:focus{outline:none;border-color:#A98BFF;box-shadow:0 0 0 4px rgba(169,139,255,.2)}
+.chat-f input::placeholder{color:#868E9C}
+.chat-f input:disabled{opacity:.6}
+.chat-f button{width:50px;height:50px;border-radius:14px;border:0;background:#FEC008;color:#050634;display:grid;place-items:center;cursor:pointer;flex:none}
+.chat-f button:disabled{opacity:.4;cursor:not-allowed}
+.chat-note{font-size:12.5px;color:var(--tx3);text-align:center;margin-top:14px}
+
+/* faq */
+.fq{max-width:860px;margin:44px auto 0;display:flex;flex-direction:column;gap:12px}
+.fq details{background:var(--panel);border:1px solid var(--line);border-radius:18px;transition:border-color .2s}
+.fq details[open]{border-color:rgba(169,139,255,.5)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:700;font-size:17px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary .ico{color:#A98BFF;transition:transform .3s var(--ease)}
+.fq details[open] summary .ico{transform:rotate(45deg)}
+.fq .ans{padding:0 24px 22px;color:var(--tx2);font-size:16px}
+
+/* blog */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.post{border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .3s}
+.post:hover{transform:translateY(-5px);border-color:rgba(169,139,255,.5)}
+.thumb{height:170px;position:relative;display:flex;align-items:flex-end;padding:20px 22px;overflow:hidden}
+.thumb .bt{position:absolute;top:16px;right:16px;height:24px;padding:0 10px;border-radius:99px;background:#FEC008;color:#050634;font-size:11px;font-weight:800;letter-spacing:.08em;display:inline-flex;align-items:center}
+.thumb .art{font-size:66px;font-weight:800;letter-spacing:-.04em;line-height:.9}
+.thumb .tg{position:absolute;left:22px;top:18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.85}
+.t1{background:radial-gradient(240px 160px at 85% 100%,rgba(240,139,208,.55),transparent 70%),#2D25F5;color:#fff}
+.t2{background:linear-gradient(135deg,#7DB7FF,#A98BFF 55%,#F08BD0);color:#050634}
+.t2 .bt{background:#050634;color:#fff}
+.t3{background:radial-gradient(260px 160px at 90% 0%,rgba(125,183,255,.5),transparent 70%),#8A3FEA;color:#fff}
+.pt{padding:20px 22px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.pt h3{font-size:18.5px;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.pt span{margin-top:auto;font-size:13px;font-weight:800;letter-spacing:.06em;color:#7DB7FF}
+@media(max-width:900px){.posts{grid-template-columns:1fr}}
+
+/* chamada final */
+.fin{position:relative;overflow:hidden;border-radius:32px;padding:60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;background:linear-gradient(110deg,#2A22F5 0%,#5B2BEA 50%,#D42A9A 100%)}
+.fin h2{font-size:clamp(2rem,3.8vw,3rem)}
+.fin p{color:rgba(255,255,255,.88);font-size:17px}
+.fin p+p{margin-top:12px}
+.fin .acts{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:26px}
+.mini{margin-top:30px;border-radius:14px;overflow:hidden;background:#F6F7FB;color:var(--ink);max-width:420px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.mini .bw-h{height:30px}.mini .bw-h i{width:9px;height:9px}
+.mini .mb{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.mini .mr{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;padding:7px 0;border-bottom:1px solid #EEF0F5}
+.mini .mr:last-child{border-bottom:0;font-weight:800;color:#2A22B5}
+@media(max-width:900px){.fin{grid-template-columns:1fr;padding:40px 26px}}
+
+/* rodapé */
+.ft{background:#05031A;padding:76px 0 32px;border-top:1px solid var(--line)}
+.ft-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:40px}
+.ft .logo b{color:#fff}
+.ft .logo small{color:#A98BFF}
+.ft p{color:var(--tx3);font-size:15px;margin-top:18px;max-width:300px}
+.ft h4{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;font-size:15px;color:var(--tx2)}
+.ft ul a:hover{color:#fff}
+.soc{display:flex;gap:10px;margin-top:24px}
+.soc a{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;color:#E3DED4;transition:border-color .2s,color .2s}
+.soc a:hover{border-color:#A98BFF;color:#fff}
+.soc .ico{width:19px;height:19px}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:52px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:#868E9C}
+@media(max-width:860px){.ft-g{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.ft-g{grid-template-columns:1fr}}
+
+/* barra fixa + balão */
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:75;height:54px;display:flex;align-items:stretch;justify-content:center;background:#2A22F5}
+.bbar .lbl{display:flex;align-items:center;padding:0 18px;font-weight:800;font-size:14px}
+.bbar a{display:flex;align-items:center;gap:8px;padding:0 22px;font-weight:700;font-size:14px}
+.bbar .tel{background:#0B0740;border-radius:28px 0 0 0;padding-left:28px}.bbar .sup{background:#1E1A6E}
+.bbar .wa{background:#1FAF5A;padding:0 30px}
+.bbar .wa:hover{background:#22C364}
+.bbar .ico{width:18px;height:18px}
+@media(max-width:560px){.bbar .lbl{display:none}.bbar a{flex:1;justify-content:center}}
+.bub{position:fixed;right:20px;bottom:72px;z-index:76;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:#2D25F5;color:#fff;box-shadow:0 16px 34px -10px rgba(45,37,245,.8),0 0 0 7px rgba(45,37,245,.2);transition:transform .25s}
+.bub:hover{transform:scale(1.06)}
+.bub .ico{width:26px;height:26px}
+.pop{position:fixed;right:20px;bottom:142px;z-index:76;width:290px;background:#fff;color:#050634;border-radius:20px;padding:20px 18px 16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);display:none}
+.pop.show{display:block;animation:pop .35s var(--ease) both}
+.pop .px{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:10px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:#6B7385}
+.pop .px .ico{width:16px;height:16px}
+.pop .pav{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#7DB7FF,#A98BFF,#F08BD0);display:grid;place-items:center;color:#050634;margin:-42px auto 0;border:3px solid #fff}
+.pop p{margin-top:12px;font-size:15px;line-height:1.45}
+.pop .po{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.pop .po a{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;border:1.5px solid #D5D9E2;font-size:13.5px;font-weight:700;transition:border-color .2s,background .2s}
+.pop .po a:hover{border-color:#2D25F5;background:#F1EFFF}
+.pop small{display:block;margin-top:12px;font-size:11.5px;color:#6B7385}
+
+/* modal do catálogo */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,5,10,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal.open{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}}
+.mp{position:relative;width:100%;max-width:720px;max-height:86vh;overflow:auto;border-radius:26px;background:var(--panel);border:1px solid var(--line2);padding:36px;box-shadow:0 50px 120px -40px #000}
+.mx{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.mp h3{font-size:28px;margin-top:10px;padding-right:44px}
+.mp .lead{margin-top:12px;color:var(--tx2)}
+.mtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.mtabs button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--tx2);cursor:pointer;font-size:14px;font-weight:600}
+.mtabs button[aria-selected="true"]{background:#FEC008;border-color:#FEC008;color:#050634;font-weight:800}
+.mlist{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:10px}
+.mlist li{background:#0B0726;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px}
+.mlist .kk{font-size:13px;font-weight:800;color:#A98BFF;min-width:24px;padding-top:2px}
+.mlist b{display:block;font-size:15.5px;font-weight:700}
+.mlist span{display:block;font-size:14.5px;color:var(--tx3);margin-top:4px}
+@media(max-width:600px){.mp{padding:28px 20px}}
+
+/* entrada suave */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+:root{--gt:#7DB7FF;--gold:#FEC008}
+/* ===== ajustes para ficar idêntico ao layout de referência ===== */
+.hdr{background:#fff!important;color:#0E0E0F!important;border-bottom:1px solid #ECE8DF}
+.hdr .logo,.hdr .logo b{color:#0E0E0F}
+.hdr .logo small{color:#4B3BE0}
+.hdr .nav .lk{color:#0E0E0F}.hdr .nav .lk:hover{color:#4B3BE0}
+.hdr .tgl{color:#0E0E0F;border-color:#E3DED3}
+.hdr .burger{color:#0E0E0F;border-color:#E3DED3}
+@media(max-width:1060px){.hdr .nav{background:#fff;border-color:#E3DED3}.hdr .nav .lk{border-color:#EEE9DF}}
+.glowstrip{height:300px;margin-top:-40px;background:radial-gradient(40% 70% at 30% 0%,rgba(110,60,240,.55),transparent 70%),radial-gradient(40% 70% at 70% 0%,rgba(230,60,160,.45),transparent 70%);pointer-events:none}
+.side .ref{margin-top:22px;font-size:11.5px;color:var(--tx3);border-top:1px solid var(--line);padding-top:14px}
+.hg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px}
+.hcard{display:flex;flex-direction:column;border-radius:22px;padding:28px 24px;background:var(--panel);border:1px solid rgba(150,130,255,.45);min-height:470px}
+.hcard .hl{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gt)}
+.hcard h3{font-size:19px;margin-top:14px;line-height:1.3}
+.hcard .hn{font-size:24px;margin-top:16px;font-weight:800;color:var(--gt)}
+.hcard .hs{font-size:13px;color:var(--tx3);padding-bottom:16px;border-bottom:1px solid var(--line)}
+.hcard .hq{margin-top:16px;color:var(--tx2);font-size:15.5px;flex:1}
+.hcard .hp{display:flex;align-items:center;gap:12px;margin-top:20px}
+.hcard .ha{width:52px;height:52px;border-radius:50%;border:2px solid #A98BFF;display:grid;place-items:center;font-size:10px;color:var(--tx3);flex:none}
+.hcard .hp b{display:block;font-size:15px}
+.hcard .hp small{font-size:12.5px;color:var(--tx3)}
+.hcard .hm{margin-top:18px;font-size:14px;font-weight:700;color:var(--gt);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.hcard{min-height:0}}
+.sup{background:radial-gradient(70% 60% at 50% 0%,rgba(110,60,240,.35),transparent 70%),linear-gradient(180deg,#1A0E4A,#07041A)}
+.spg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px}
+.spc{border-radius:22px;padding:26px 24px;background:var(--panel);border:1px solid var(--line)}
+.spi{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#7DB7FF,#A98BFF 55%,#F08BD0);color:#050634}
+.spc b{display:block;font-size:24px;font-weight:800;margin-top:18px;font-family:'Familjen Grotesk',sans-serif}
+.spc h3{font-size:17px;margin-top:4px}
+.spc p{margin-top:10px;font-size:15px;color:var(--tx2)}
+@media(max-width:900px){.spg{grid-template-columns:1fr}}
+.pc .pk{margin-top:20px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gt)}
+.pc h3{margin-top:6px!important;font-size:22px!important}
+.pc .gl{color:var(--gt)}
+.br3 i{position:relative}
+.br3 i::after{content:attr(data-y);position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:9.5px;color:var(--tx3);font-style:normal}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center;margin-top:44px;border-radius:26px;padding:36px;background:radial-gradient(60% 80% at 0% 0%,rgba(110,60,240,.3),transparent 70%),var(--panel);border:1px solid rgba(150,130,255,.45)}
+.quiz h3{font-size:clamp(1.5rem,2.4vw,2rem);margin-top:12px}
+.quiz .qz-l p:last-child{margin-top:12px;color:var(--tx2)}
+.qz-r{background:#fff;color:#0E0E0F;border-radius:20px;padding:26px;min-height:250px;display:flex;flex-direction:column}
+.qz-r .qs{font-size:12px;font-weight:700;color:#6F6B63;letter-spacing:.08em;text-transform:uppercase}
+.qz-r h4{font-size:19px;margin-top:8px;font-family:'Familjen Grotesk',sans-serif}
+.qz-o{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.qz-o button{min-height:46px;border-radius:12px;border:1.5px solid #E3DED3;background:#fff;color:#0E0E0F;font-weight:600;font-size:14px;cursor:pointer;padding:0 12px;text-align:left}
+.qz-o button:hover{border-color:#4B3BE0;background:#F1EFFF}
+.qz-r ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.qz-r li{display:flex;gap:10px;align-items:center}
+.qz-r li::before{content:"";width:8px;height:8px;border-radius:50%;background:#4B3BE0;flex:none}
+.qz-r .qf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:18px}
+.qz-r .qb{background:none;border:0;color:#6F6B63;font-weight:600;cursor:pointer;font-size:14px}
+@media(max-width:900px){.quiz{grid-template-columns:1fr;padding:24px}.qz-o{grid-template-columns:1fr}}
+.topics{padding:56px 0 64px;border-top:1px solid var(--line);background:var(--night)}
+.tchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tchips a{height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line2);font-size:13.5px;font-weight:600;color:var(--tx2)}
+.tchips a:hover{border-color:var(--gold);color:var(--gt)}
+.ft-g{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr!important}
+.ft .addr{font-size:13.5px;line-height:1.7;margin-top:14px}
+.ft ul b{color:#fff}
+@media(max-width:960px){.ft-g{grid-template-columns:1fr 1fr!important}}
+.cpanel{position:fixed;right:20px;bottom:72px;z-index:90;width:400px;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--line2);border-radius:22px;box-shadow:0 40px 90px -30px rgba(0,0,0,.75);padding:0;overflow:hidden}
+.cpanel[hidden]{display:none}
+.cpanel .chat{border:0;border-radius:0;box-shadow:none;max-width:none}
+.cpanel .chat-b{height:min(380px,52vh)}
+.cpanel .chat-note{margin:0;padding:8px 0 10px;font-size:11.5px}
+.cpx{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);display:grid;place-items:center;cursor:pointer}
+.cpx .ico{width:16px;height:16px}
+
+/* ===== paleta preto, branco e dourado ===== */
+:root{--night:#0A0A0A;--night2:#0F0F0F;--panel:#151515;--panel2:#1F1F1F;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--tx2:#D2D2D2;--tx3:#9A9A9A;--gold:#D4A64A;--champ:#D4A64A;--gt:#D4A64A;--g1:#E9C77B;--g2:#D4A64A;--g3:#A97B2C}
+.grad{background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.btn-gold{background:var(--g2)!important;color:#0A0A0A!important;box-shadow:0 10px 26px -10px rgba(212,166,74,.55)!important}
+.btn-gold:hover{background:#E2B860!important;box-shadow:0 16px 34px -12px rgba(212,166,74,.7)!important}
+.hdr .logo small,.logo small{color:var(--g3)!important}.hdr .nav .lk:hover{color:var(--g3)!important}
+.ft .logo small{color:var(--g2)!important}
+.hero{background:radial-gradient(700px 520px at 8% 100%,rgba(212,166,74,.16),transparent 62%),radial-gradient(760px 560px at 90% 20%,rgba(212,166,74,.10),transparent 62%),linear-gradient(180deg,#0A0A0A,#121212)!important}
+.hero .eye{color:var(--g2)!important}.badge{background:rgba(255,255,255,.04)!important;border-color:rgba(212,166,74,.4)!important}
+.hc .glow,.glowstrip{background:radial-gradient(closest-side,rgba(212,166,74,.22),transparent)!important}
+.glowstrip{background:radial-gradient(40% 70% at 50% 0%,rgba(212,166,74,.18),transparent 70%)!important}
+.win-h i,.bw-h i{background:#CFCFCF!important}
+.wtot{background:#F5EFE2!important;color:#6E511A!important}
+.dn{background:conic-gradient(#D4A64A 0 46%,#8C6A2A 46% 77%,#2A2A2A 77% 100%)!important}
+.lgd div:nth-child(1) i{background:#D4A64A!important}.lgd div:nth-child(2) i{background:#8C6A2A!important}.lgd div:nth-child(3) i{background:#2A2A2A!important}
+.kp p,.lgd{color:#555!important}
+.ag .av,.fc .fi,.spi,.chat-h .av,.pop .pav{background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#0A0A0A!important}
+.chx i{background:var(--g2)!important;color:#0A0A0A!important}
+.p-ok,.p-b{background:#F5EFE2!important;color:#6E511A!important}.p-q,.p-n{background:#EFEFEF!important;color:#333!important}
+.bw-k b{color:#0A0A0A!important}.bw{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 100px -40px rgba(212,166,74,.35),0 40px 80px -40px rgba(0,0,0,.9)!important}
+.rib.r1{background:#111!important;color:#fff!important}
+.rib.r2{background:linear-gradient(90deg,var(--g1),var(--g2) 50%,var(--g3))!important;color:#0A0A0A!important}
+.bx{background:#141414!important;color:#fff!important;border:1px solid rgba(212,166,74,.28)}
+.bx .nb{color:var(--g2)}
+.bx:nth-child(1){background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#0A0A0A!important;border-color:transparent}
+.bx:nth-child(1) .nb{color:#0A0A0A}
+.sc .ico{color:var(--g2)!important}
+.s1,.s3,.s5{--a:#0A0A0A;--b:#121212}.s2,.s4{--a:#141414;--b:#1A1A1A}
+.svc{border-top:1px solid rgba(212,166,74,.25)}
+.svc .sub{color:rgba(255,255,255,.78)!important}
+.tbl,.side{background:rgba(255,255,255,.03)!important;border-color:rgba(255,255,255,.1)!important}
+.tr.th{background:rgba(255,255,255,.04)!important}
+.st i{background:#0A0A0A!important;border-color:var(--g2)!important;color:var(--g2)}
+.yes i,.ck{background:var(--g2)!important;color:#0A0A0A!important}
+.wc{background:#141414!important;color:#fff!important;border:1px solid rgba(212,166,74,.28)}
+.wc b{color:var(--g2)}
+.proc{background:radial-gradient(800px 360px at 50% 0%,rgba(212,166,74,.12),transparent 70%),var(--night)!important}
+.ln::before{background:linear-gradient(90deg,var(--g3),var(--g1) 50%,var(--g3))!important}
+.ln span{border-color:var(--g2)!important;color:var(--g2)}
+.pc,.hcard,.quiz{background:#141414!important;border-color:rgba(212,166,74,.35)!important}
+.vis{background:#1A1A1A!important}
+.sq i{background:linear-gradient(135deg,var(--g1),var(--g3))!important}
+.cyc::before{border-color:rgba(212,166,74,.55)!important}
+.cyc .cc{background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#0A0A0A!important;box-shadow:0 0 0 8px rgba(212,166,74,.15)!important}
+.cyc .pl{background:#0A0A0A!important;border-color:rgba(212,166,74,.7)!important}
+.br3 i{background:linear-gradient(180deg,var(--g1),var(--g3))!important}
+.split .l{background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g3))!important;color:#0A0A0A!important}
+.split .l .eye,.split .l h2,.split .l .checks li{color:#0A0A0A!important}
+.split .l p{color:rgba(10,10,10,.8)!important}.split .l s{color:rgba(10,10,10,.5)!important}
+.split .l .cred{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+.split .l .ck{background:#0A0A0A!important;color:var(--g2)!important}
+.split .r{background:radial-gradient(600px 420px at 70% 20%,rgba(212,166,74,.12),transparent 70%),var(--night)!important}
+.chat-h small{color:var(--g2)!important}.chat-h small::before{background:var(--g2)!important}
+.msg.me,.chat-f button{background:var(--g2)!important;color:#0A0A0A!important}
+.qr button{border-color:rgba(212,166,74,.7)!important}.qr button:hover{background:rgba(212,166,74,.15)!important}
+.chat-f input:focus{border-color:var(--g2)!important;box-shadow:0 0 0 4px rgba(212,166,74,.2)!important}
+.chat-f{background:#0F0F0F!important}
+.fq details[open]{border-color:rgba(212,166,74,.5)!important}.fq summary .ico{color:var(--g2)!important}
+.post:hover{border-color:rgba(212,166,74,.5)!important}.pt span{color:var(--g2)!important}
+.t1{background:radial-gradient(240px 160px at 85% 100%,rgba(212,166,74,.35),transparent 70%),#141414!important;color:#fff!important}
+.t2{background:linear-gradient(135deg,var(--g1),var(--g3))!important;color:#0A0A0A!important}
+.t3{background:radial-gradient(260px 160px at 90% 0%,rgba(255,255,255,.12),transparent 70%),#1E1E1E!important;color:#fff!important}
+.thumb .bt{background:var(--g2)!important;color:#0A0A0A!important}.t2 .bt{background:#0A0A0A!important;color:#fff!important}
+.fin{background:radial-gradient(500px 300px at 100% 100%,rgba(212,166,74,.22),transparent 70%),#141414!important;border:1px solid rgba(212,166,74,.4)}
+.mini .mr:last-child{color:#6E511A!important}
+.ft{background:#050505!important}.soc a:hover{border-color:var(--g2)!important}
+.bbar{background:#0A0A0A!important;border-top:1px solid rgba(212,166,74,.4)}
+.bbar .tel{background:#151515!important}.bbar .sup{background:#1F1F1F!important}
+.bbar .wa{background:var(--g2)!important;color:#0A0A0A!important}.bbar .wa:hover{background:#E2B860!important}
+.bub{background:var(--g2)!important;color:#0A0A0A!important;box-shadow:0 16px 34px -10px rgba(212,166,74,.6),0 0 0 7px rgba(212,166,74,.18)!important}
+.pop .po a:hover{border-color:var(--g2)!important;background:#FBF6EA!important}
+.mtabs button[aria-selected="true"]{background:var(--g2)!important;border-color:var(--g2)!important;color:#0A0A0A!important}
+.mlist li{background:#0F0F0F!important}.mlist .kk{color:var(--g2)!important}
+.hcard .ha{border-color:var(--g2)!important}
+.sup{background:radial-gradient(70% 60% at 50% 0%,rgba(212,166,74,.12),transparent 70%),linear-gradient(180deg,#121212,#0A0A0A)!important}
+.quiz{background:radial-gradient(60% 80% at 0% 0%,rgba(212,166,74,.12),transparent 70%),#141414!important}
+.qz-o button:hover{border-color:var(--g2)!important;background:#FBF6EA!important}.qz-r li::before{background:var(--g2)!important}
+.tchips a:hover{border-color:var(--g2)!important;color:var(--g2)!important}
+.ft ul a:hover{color:var(--g2)}
+.ft .logo{color:#fff}
+
+/* ===== botão de tema ===== */
+.tgl{order:3;width:44px;height:44px;border-radius:12px;border:1px solid #E3DED3;background:#fff;color:#0A0A0A;display:inline-grid;place-items:center;cursor:pointer;flex:none;transition:border-color .2s,background .2s}
+.tgl:hover{border-color:var(--g2);background:#FBF6EA}
+.tgl .ico{width:19px;height:19px}
+.hdr .logo{order:1}.hdr .nav{order:2;margin-left:auto}.hdr .burger{order:4}
+@media(max-width:1060px){.tgl{margin-left:auto}}
+body{transition:background .3s,color .3s}
+
+/* ===== tema claro: fundo branco e letra preta ===== */
+html[data-theme="light"]{--night:#FFFFFF;--night2:#F7F7F5;--panel:#FFFFFF;--panel2:#F1F0EC;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.14);--tx:#0A0A0A;--tx2:#3A3A3A;--tx3:#6B6B6B;--g1:#D9AE55;--g2:#B8862F;--g3:#8C6420;--champ:#8C6420;--gt:#8C6420}
+html[data-theme="light"] body{background:#fff;color:#0A0A0A}
+html[data-theme="light"] .hero{background:radial-gradient(700px 520px at 8% 100%,rgba(212,166,74,.16),transparent 62%),radial-gradient(760px 560px at 90% 20%,rgba(212,166,74,.10),transparent 62%),linear-gradient(180deg,#FFFFFF,#F7F5EF)!important}
+html[data-theme="light"] .hero::before{background-image:linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px)}
+html[data-theme="light"] .hero .lead strong,html[data-theme="light"] .fn{color:#0A0A0A!important}
+html[data-theme="light"] .badge{background:#FBF6EA!important}
+html[data-theme="light"] .btn-out{border-color:rgba(0,0,0,.35)!important;color:#0A0A0A!important}
+html[data-theme="light"] .btn-out:hover{border-color:#0A0A0A!important;background:rgba(0,0,0,.05)!important}
+html[data-theme="light"] .rib.r1{background:#0A0A0A!important;color:#fff!important}
+html[data-theme="light"] .bx{background:#fff!important;color:#0A0A0A!important;border-color:rgba(184,134,47,.35);box-shadow:0 20px 40px -30px rgba(0,0,0,.35)}
+html[data-theme="light"] .bx:nth-child(1){background:linear-gradient(135deg,#E9C77B,#B8862F)!important}
+html[data-theme="light"] .bx::after{background:radial-gradient(circle,rgba(212,166,74,.12),transparent 70%)}
+html[data-theme="light"] .sc{background:#FAFAF8;border-color:rgba(0,0,0,.1)}
+html[data-theme="light"] .s1,html[data-theme="light"] .s3,html[data-theme="light"] .s5{--a:#FFFFFF;--b:#FBFAF7}
+html[data-theme="light"] .s2,html[data-theme="light"] .s4{--a:#F6F4EF;--b:#F1EEE7}
+html[data-theme="light"] .svc{color:#0A0A0A}
+html[data-theme="light"] .svc .sub{color:#3A3A3A!important}
+html[data-theme="light"] .tbl,html[data-theme="light"] .side{background:#fff!important;border-color:rgba(0,0,0,.1)!important}
+html[data-theme="light"] .tr{border-top-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .tr.th{background:#F5F3EE!important;color:#555}
+html[data-theme="light"] .no{color:#7A7A7A;text-decoration-color:rgba(0,0,0,.35)}
+html[data-theme="light"] .no::before{color:#333}
+html[data-theme="light"] .note{color:#555}
+html[data-theme="light"] .side p{color:#333}
+html[data-theme="light"] .wc{background:#fff!important;color:#0A0A0A!important;border-color:rgba(184,134,47,.35);box-shadow:0 20px 40px -30px rgba(0,0,0,.3)}
+html[data-theme="light"] .pc,html[data-theme="light"] .hcard{background:#fff!important}
+html[data-theme="light"] .quiz{background:radial-gradient(60% 80% at 0% 0%,rgba(212,166,74,.12),transparent 70%),#FAF8F3!important}
+html[data-theme="light"] .qz-r{border:1px solid rgba(0,0,0,.08)}
+html[data-theme="light"] .vis{background:#F5F3EE!important}
+html[data-theme="light"] .cyc .pl{background:#fff!important;color:#0A0A0A}
+html[data-theme="light"] .chat{background:#fff;box-shadow:0 40px 90px -50px rgba(0,0,0,.45)}
+html[data-theme="light"] .msg.bot{background:#F1F0EC;color:#0A0A0A}
+html[data-theme="light"] .chat-f{background:#F7F7F5!important}
+html[data-theme="light"] .chat-f input{background:#fff;color:#0A0A0A}
+html[data-theme="light"] .qr button{color:#0A0A0A}
+html[data-theme="light"] .t1{background:radial-gradient(240px 160px at 85% 100%,rgba(212,166,74,.3),transparent 70%),#F5F3EE!important;color:#0A0A0A!important}
+html[data-theme="light"] .t3{background:#0A0A0A!important;color:#fff!important}
+html[data-theme="light"] .fin{background:radial-gradient(500px 300px at 100% 100%,rgba(212,166,74,.22),transparent 70%),#FAF8F3!important}
+html[data-theme="light"] .fin p{color:#333}
+html[data-theme="light"] .sup{background:radial-gradient(70% 60% at 50% 0%,rgba(212,166,74,.12),transparent 70%),linear-gradient(180deg,#F7F5EF,#FFFFFF)!important}
+html[data-theme="light"] .proc{background:radial-gradient(800px 360px at 50% 0%,rgba(212,166,74,.12),transparent 70%),#fff!important}
+html[data-theme="light"] .split .r{background:radial-gradient(600px 420px at 70% 20%,rgba(212,166,74,.12),transparent 70%),#FAF8F3!important}
+html[data-theme="light"] .ft{background:#F5F3EE!important}
+html[data-theme="light"] .ft .logo,html[data-theme="light"] .ft .logo b,html[data-theme="light"] .ft h4,html[data-theme="light"] .ft ul b{color:#0A0A0A!important}
+html[data-theme="light"] .soc a{color:#333}
+html[data-theme="light"] .bbar{background:#0A0A0A!important}
+html[data-theme="light"] .bbar a,html[data-theme="light"] .bbar .lbl{color:#fff}
+html[data-theme="light"] .bbar .wa{color:#0A0A0A!important}
+html[data-theme="light"] .mx{color:#0A0A0A}
+html[data-theme="light"] .mlist li{background:#F7F7F5!important}
+html[data-theme="light"] .cpx{color:#0A0A0A}
+html[data-theme="light"] .post{box-shadow:0 20px 40px -32px rgba(0,0,0,.35)}
+html[data-theme="light"] .fc{box-shadow:0 16px 30px -26px rgba(0,0,0,.35)}
+html[data-theme="light"] .hdr{border-bottom-color:#ECE8DF}
+
+/* ===== versão executiva: leitura confortável e movimento sóbrio ===== */
+:root{--max:1200px}
+body{font-size:17.5px;line-height:1.68}
+.sec{padding:120px 0}
+.eye{font-size:13.5px;letter-spacing:.14em}
+.sh{max-width:860px}
+.sh p,.hero .lead,.svc .sub{font-size:clamp(1.08rem,1.5vw,1.24rem)!important;line-height:1.65}
+.hero .lead{max-width:630px}
+.fn{font-size:15px}
+.btn{min-height:56px;font-size:16.5px}
+.nav .lk{font-size:15.5px}
+.bx p,.fc span,.spc p,.pc p,.fq .ans,.wc span,.side p,.fin p,.split .l p{font-size:16.5px}
+.tr{font-size:16px}.tr.th{font-size:12.5px}
+.note{font-size:14.5px}.side .ref{font-size:12.5px}.cap{font-size:13.5px}
+.msg{font-size:16px}
+.fq summary{font-size:18px}
+.chx,.coin{display:none!important}
+.rib-t{animation-duration:80s!important}.rib.r2 .rib-t{animation-duration:90s!important}
+.marq-t{animation-duration:90s!important}
+.bx:hover,.post:hover{transform:translateY(-2px)}
+.hcard{min-height:0}
+.hcard .hq{flex:none;margin-top:14px}
+.hcard h3{font-size:21px}
+.gg{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:11px}
+.gg li{display:flex;gap:12px;font-weight:600;font-size:15.5px;color:var(--tx)}
+.gg li::before{content:"";width:8px;height:8px;margin-top:10px;border-radius:2px;background:var(--g2);flex:none}
+.gg-note{max-width:860px;margin:28px auto 0;text-align:center;font-size:15px;color:var(--tx3)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mk" viewBox="0 0 64 64"><path d="M42 14H14V50H50V34H34" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="square"/><rect x="50" y="10" width="8" height="8" fill="#E2B04E"/></symbol>
+  <symbol id="mkd" viewBox="0 0 64 64"><path d="M42 14H14V50H50V34H34" fill="none" stroke="#0E1424" stroke-width="8" stroke-linecap="square"/><rect x="50" y="10" width="8" height="8" fill="#D4A64A"/></symbol>
+  <symbol id="mk2" viewBox="0 0 64 64"><path d="M42 14H14V50H50V34H34" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square"/><rect x="50" y="10" width="8" height="8" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.5 21.7a.5.5 0 0 0 .9 0l6.5-19a.5.5 0 0 0-.6-.6l-19 6.5a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1z"/><path d="m21.8 2.2-10.9 10.9"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.83 16.57a1 1 0 0 0 1.21-.3l.36-.47A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.39 6.39"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></symbol>
+  <symbol id="i-userck" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1M12 18h1M7 18h1"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13.5V21h14v-7.5"/><path d="M10 21v-5h4v5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></symbol>
+<symbol id="mkt" viewBox="0 0 64 64"><path d="M42 14H14V50H50V34H34" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square"/><rect x="50" y="10" width="8" height="8" fill="#D4A64A"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</defs></svg>
+
+<header class="hdr" id="topo">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Gades Assessoria Tributária, início">
+      <svg width="34" height="34" aria-hidden="true"><use href="#mkt"/></svg>
+      <span class="wm"><b>GADES</b><small>ASSESSORIA TRIBUTÁRIA</small></span>
+    </a>
+    <button class="tgl" id="tgl" type="button" aria-label="Mudar para fundo branco" aria-pressed="false" title="Alternar fundo branco / preto"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Menu principal">
+      <a class="lk" href="#frentes">Soluções <svg class="ico" style="width:14px;height:14px;display:inline;vertical-align:-2px" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <a class="lk" href="#reforma">Reforma Tributária <svg class="ico" style="width:14px;height:14px;display:inline;vertical-align:-2px" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <a class="lk" href="#plataforma">Plataforma <svg class="ico" style="width:14px;height:14px;display:inline;vertical-align:-2px" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <a class="lk" href="#como-funciona">Como funciona</a>
+      <a class="lk" href="blog.html">Blog</a>
+      <a class="lk" href="#historias">Grandes grupos</a>
+      <a class="lk acc" href="#topo">Entrar<svg class="ico" aria-hidden="true"><use href="#i-login"/></svg></a>
+      <a class="btn btn-gold" href="#analise">Agendar análise</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap hero-g">
+    <div>
+      <span class="badge"><i></i>Diagnóstico sem custo · últimos 5 anos</span>
+      <span class="eye">Recuperação e inteligência tributária para empresas e grupos econômicos</span>
+      <h1>Sua empresa pagou imposto a mais. <span class="grad">A Gades traz de volta.</span></h1>
+      <p class="lead">Auditamos os últimos 5 anos da sua empresa ou de todo o seu grupo econômico, nota a nota. Encontramos o que foi pago indevidamente, cuidamos de toda a recuperação e protegemos seu negócio da fiscalização de 2026 e da Reforma Tributária. <strong>Você não compra um software: ganha um time de especialistas fazendo tudo por você.</strong></p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+        <a class="btn btn-out" href="https://wa.me/5543000000000">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </div>
+      <p class="fn">Diagnóstico sem custo e sem compromisso. Você só decide depois de ver os números.</p>
+    </div>
+
+    <div class="hc" role="group" aria-label="Exemplo ilustrativo de relatório de créditos da Gades">
+      <div class="glow"></div>
+      <span class="coin c3" aria-hidden="true">R$</span>
+      <span class="coin c1" aria-hidden="true">R$</span>
+      <div class="win">
+        <div class="win-h"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>Relatório de créditos</span></div>
+        <div class="win-b">
+          <div class="win-t"><b>Indústria Exemplo Ltda</b><small>Lucro Real · 60 meses auditados · exemplo ilustrativo</small></div>
+          <div class="wr th"><span>TRIBUTO</span><span>PERÍODO</span><span>VALOR</span><span>STATUS</span></div>
+          <div class="wr"><span>PIS/COFINS sobre insumos</span><span>60 meses</span><span class="v">R$ 224.153,70</span><span class="pi p-ok">Validado</span></div>
+          <div class="wr"><span>INSS verbas indenizatórias</span><span>60 meses</span><span class="v">R$ 151.060,10</span><span class="pi p-q">Compensando</span></div>
+          <div class="wr"><span>Créditos de depreciação</span><span>48 meses</span><span class="v">R$ 112.076,84</span><span class="pi p-ok">Validado</span></div>
+          <div class="wtot"><small>Total a recuperar · com Selic</small><b id="tot">R$ 487.290,64</b></div>
+        </div>
+      </div>
+      <div class="kp">
+        <p>Créditos por tributo</p>
+        <div class="dn"><div>3 teses<br>validadas</div></div>
+        <div class="lgd">
+          <div><i style="background:#3B32F5"></i>PIS/COFINS<b>46%</b></div>
+          <div><i style="background:#A15BFF"></i>INSS<b>31%</b></div>
+          <div><i style="background:#F08BD0"></i>Depreciação<b>23%</b></div>
+        </div>
+      </div>
+      <span class="coin c2" aria-hidden="true">R$</span>
+      <div class="ag">
+        <span class="av"><svg width="22" height="22" aria-hidden="true"><use href="#mk2"/></svg></span>
+        <div><b>Especialista Gades<small>agora</small></b><p>Encontramos R$ 487 mil em créditos. Posso te mostrar o relatório?</p></div>
+      </div>
+      <span class="chx a"><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i>Crédito validado</span>
+      <span class="chx b"><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i>Compensação enviada</span>
+    </div>
+  </div>
+</section>
+
+<div class="ribs" aria-hidden="true">
+  <div class="rib r1"><div class="rib-t" id="rib1"></div></div>
+  <div class="rib r2"><div class="rib-t" id="rib2"></div></div>
+</div>
+
+<section class="sec" id="frentes" style="padding-top:70px">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Cinco frentes, <span class="grad">uma só assessoria</span></h2>
+      <p>Você não precisa entender de tributo. Escolha o que mais pesa no seu caixa e veja como a Gades resolve, do diagnóstico ao dinheiro de volta.</p>
+    </div>
+    <div class="bento">
+      <a class="bx rv" href="#recuperacao" style="--bg:linear-gradient(135deg,#5B50F5,#3E36E8)"><span class="lb">Recuperação tributária</span><span class="nb">01</span><h3>Dinheiro de volta dos últimos 5 anos</h3><p>PIS, COFINS, INSS e outros tributos pagos a mais, corrigidos pela Selic.</p><span class="go">Ver como funciona <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span></a>
+      <a class="bx rv" href="#blindagem" style="--bg:linear-gradient(135deg,#9B45F0,#7B2FE0)"><span class="lb">Blindagem fiscal 2026</span><span class="nb">02</span><h3>Corrigir antes que a Receita encontre</h3><p>Autorregularização sem a multa de ofício de 75%.</p><span class="go">Ver como funciona <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span></a>
+      <a class="bx rv" href="#reforma" style="--bg:linear-gradient(135deg,#2A7BE8,#1662D6)"><span class="lb">Reforma Tributária</span><span class="nb">03</span><h3>Pronta para a CBS e o IBS</h3><p>Impacto na carga, nos preços e nas notas medido antes da virada.</p><span class="go">Ver como funciona <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span></a>
+      <a class="bx rv" href="#simples" style="--bg:linear-gradient(135deg,#3B32F5,#2A22E8)"><span class="lb">Simples Nacional</span><span class="nb">04</span><h3>Fim do imposto pago duas vezes</h3><p>Monofásico e ICMS-ST separados no PGDAS-D, com 5 anos de volta.</p><span class="go">Ver como funciona <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span></a>
+      <a class="bx rv" href="#folha" style="--bg:linear-gradient(135deg,#9A4BF0,#7A35E0)"><span class="lb">Folha de pagamento</span><span class="nb">05</span><h3>Menos INSS todo mês</h3><p>Verbas indenizatórias fora da contribuição patronal.</p><span class="go">Ver como funciona <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span></a>
+    </div>
+    <p class="bento-f rv">Cada mês sem revisão é um mês a menos para recuperar.</p>
+    <div class="cta-c rv" style="margin-top:20px">
+      <a class="btn btn-gold" href="#analise">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      <button class="btn btn-out" type="button" data-cat>Ver as 19 soluções</button>
+    </div>
+  </div>
+</section>
+
+<div class="glowstrip" aria-hidden="true"></div>
+
+<section class="sect" aria-label="Setores atendidos">
+  <div class="wrap">
+    <div class="sh rv"><h2>Para empresas do Lucro Real, Presumido e Simples, <span class="grad">de todos os setores</span></h2></div>
+  </div>
+  <div class="marq"><div class="marq-t" id="marq"></div></div>
+  <div class="cta-c"><a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+</section>
+
+<section class="svc s1" id="recuperacao">
+  <div class="wrap">
+    <p class="eye rv">Recuperação tributária · os últimos 5 anos</p>
+    <h2 class="rv">A Recuperação Tributária encontra, nota a nota, o imposto que sua empresa pagou a mais</h2>
+    <p class="sub rv">PIS, COFINS, INSS e outros tributos recolhidos indevidamente voltam para o caixa corrigidos pela Selic, por compensação ou restituição.</p>
+    <div class="svc-g">
+      <div class="rv">
+        <div class="tbl">
+          <div class="tr th"><span>ETAPA</span><span>SEM A GADES</span><span>COM A GADES</span></div>
+          <div class="tr"><span class="st"><i>1</i>Levanta os créditos</span><span class="no">Ninguém revisa o passado</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>60 meses auditados, nota a nota</span></div>
+          <div class="tr"><span class="st"><i>2</i>Valida cada tese</span><span class="no">Tese genérica, sem lastro</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Fundamento legal e documento de suporte</span></div>
+          <div class="tr"><span class="st"><i>3</i>Calcula os valores</span><span class="no">Estimativa por alto</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Competência por competência, com Selic</span></div>
+          <div class="tr"><span class="st"><i>4</i>Retifica as obrigações</span><span class="no">Retrabalho para o contador</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Feito pela Gades, junto com sua contabilidade</span></div>
+          <div class="tr"><span class="st"><i>5</i>Traz o dinheiro</span><span class="no">Pedido parado na Receita</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Compensação acompanhada até o caixa</span></div>
+        </div>
+        <p class="note">Os valores dependem do regime, da atividade e da documentação de cada empresa. O diagnóstico mostra o potencial real antes de qualquer contratação.</p>
+        <a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </div>
+      <aside class="side rv">
+        <h3>5 anos</h3>
+        <p>É o prazo que a lei dá para pedir de volta o tributo pago a mais. A cada mês, uma competência antiga prescreve.</p>
+        <p class="k">Este mês prescreve</p>
+        <p id="svcComp">a competência de cinco anos atrás.</p>
+        <p class="k">O que fica com você</p>
+        <p>Aprovar o relatório e decidir seguir.</p>
+        <p class="ref">Art. 168 do CTN · Lei 9.430/1996, art. 74.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="svc s2" id="blindagem">
+  <div class="wrap">
+    <p class="eye rv">Blindagem fiscal · fiscalização 2026</p>
+    <h2 class="rv">A Blindagem Fiscal corrige as inconsistências antes que a Receita Federal encontre</h2>
+    <p class="sub rv">Revisamos EFD, ECF, DCTF e Simples com os mesmos cruzamentos que o Fisco vai usar. Quem se autorregulariza antes da intimação evita a multa de ofício.</p>
+    <div class="svc-g">
+      <div class="rv">
+        <div class="tbl">
+          <div class="tr th"><span>ETAPA</span><span>SEM A GADES</span><span>COM A GADES</span></div>
+          <div class="tr"><span class="st"><i>1</i>Revisa as escriturações</span><span class="no">Erro descoberto pela Receita</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>EFD, ECF e DCTF conferidas antes</span></div>
+          <div class="tr"><span class="st"><i>2</i>Confere fornecedores</span><span class="no">Crédito de nota irregular</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Cadeia de fornecedores verificada</span></div>
+          <div class="tr"><span class="st"><i>3</i>Corrige as diferenças</span><span class="no">Multa de ofício de 75%</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Autorregularização espontânea (art. 138 do CTN)</span></div>
+          <div class="tr"><span class="st"><i>4</i>Documenta tudo</span><span class="no">Retificação sem justificativa</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Dossiê técnico pronto para defesa</span></div>
+          <div class="tr"><span class="st"><i>5</i>Acompanha a situação</span><span class="no">Susto na intimação</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Situação fiscal monitorada</span></div>
+        </div>
+        <p class="note">A espontaneidade só vale antes do início do procedimento fiscal. Depois da intimação, a correção vem com multa.</p>
+        <a class="btn btn-gold" href="#analise">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </div>
+      <aside class="side rv">
+        <h3>2026</h3>
+        <p>A Receita anunciou ações de conformidade em escala nacional: EFD-Contribuições, prejuízos fiscais, JCP, Lei do Bem e Simples.</p>
+        <p class="k">Quem espera a intimação</p>
+        <p>Perde a espontaneidade e é fiscalizado com multa de 75%.</p>
+        <p class="k">O que fica com você</p>
+        <p>A decisão sobre cada correção.</p>
+        <p class="ref">Art. 138 do CTN · Lei 9.430/1996, art. 44.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="svc s3" id="reforma">
+  <div class="wrap">
+    <p class="eye rv">Reforma Tributária · em 2027 a CBS substitui PIS e COFINS</p>
+    <h2 class="rv">A Preparação para a Reforma mede o impacto da CBS e do IBS antes que ele chegue ao seu caixa</h2>
+    <p class="sub rv">Entre 2026 e 2033 sua empresa vai operar dois sistemas ao mesmo tempo. As decisões tomadas agora definem a carga tributária da próxima década.</p>
+    <div class="svc-g">
+      <div class="rv">
+        <div class="tbl">
+          <div class="tr th"><span>ETAPA</span><span>SEM A GADES</span><span>COM A GADES</span></div>
+          <div class="tr"><span class="st"><i>1</i>Mede o impacto</span><span class="no">Carga nova desconhecida</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Carga, preços e contratos simulados</span></div>
+          <div class="tr"><span class="st"><i>2</i>Audita o saldo credor</span><span class="no">Crédito sem lastro glosado</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Créditos conferidos antes da migração</span></div>
+          <div class="tr"><span class="st"><i>3</i>Ajusta ERP e notas</span><span class="no">Nota fiscal rejeitada</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Sistema parametrizado para CBS e IBS</span></div>
+          <div class="tr"><span class="st"><i>4</i>Enquadra o setor</span><span class="no">Regime específico por conta própria</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Enquadramento correto na DeRE</span></div>
+          <div class="tr"><span class="st"><i>5</i>Acompanha a transição</span><span class="no">Dois sistemas sem controle</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Revisão ano a ano até 2033</span></div>
+        </div>
+        <p class="note">O trabalho é feito junto com a TI e a contabilidade da sua empresa.</p>
+        <a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </div>
+      <aside class="side rv">
+        <h3>2027</h3>
+        <p>A CBS substitui PIS e COFINS e começa a transição do IBS. Quem chegar sem diagnóstico corre risco de nota rejeitada, perda de créditos e preço errado.</p>
+        <p class="k">O que fica com você</p>
+        <p>As decisões de preço e de contrato, agora com números.</p>
+        <p class="ref">LC 214/2025 · EC 132/2023.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="svc s4" id="simples">
+  <div class="wrap">
+    <p class="eye rv">Simples Nacional · monofásico e ICMS-ST</p>
+    <h2 class="rv">A Revisão do Simples para de cobrar no DAS o imposto que já foi pago na compra</h2>
+    <p class="sub rv">Quem revende produtos com PIS/COFINS monofásico ou ICMS-ST não deve pagar esses tributos de novo. Corrigimos o PGDAS-D e recuperamos os últimos 5 anos.</p>
+    <div class="svc-g">
+      <div class="rv">
+        <div class="tbl">
+          <div class="tr th"><span>ETAPA</span><span>SEM A GADES</span><span>COM A GADES</span></div>
+          <div class="tr"><span class="st"><i>1</i>Separa as receitas</span><span class="no">Tudo tributado no DAS</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Monofásico e ICMS-ST segregados no PGDAS-D</span></div>
+          <div class="tr"><span class="st"><i>2</i>Revisa os produtos</span><span class="no">NCM sem conferência</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Cadastro conferido item a item</span></div>
+          <div class="tr"><span class="st"><i>3</i>Recupera o passado</span><span class="no">Imposto pago duas vezes</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>5 anos de volta, com restituição</span></div>
+          <div class="tr"><span class="st"><i>4</i>Cruza o faturamento</span><span class="no">Cartão e PIX divergentes</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Conformidade conferida antes da Receita</span></div>
+          <div class="tr"><span class="st"><i>5</i>Corrige o futuro</span><span class="no">O erro se repete todo mês</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>DAS certo daqui para frente</span></div>
+        </div>
+        <p class="note">A restituição do Simples é eletrônica, direto no portal do Simples Nacional.</p>
+        <a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </div>
+      <aside class="side rv">
+        <h3>Todo mês</h3>
+        <p>A maioria dos PGDAS-D é preenchida sem essa separação, e o imposto é pago de novo mês após mês.</p>
+        <p class="k">Para quem</p>
+        <p>Farmácias, mercados, conveniências, distribuidoras de bebidas, autopeças, pet shops e postos.</p>
+        <p class="k">O que fica com você</p>
+        <p>Nada além de liberar os arquivos.</p>
+        <p class="ref">LC 123/2006, art. 18, § 4º-A.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="svc s5" id="folha">
+  <div class="wrap">
+    <p class="eye rv">Folha de pagamento · INSS patronal</p>
+    <h2 class="rv">A Revisão da Folha tira da conta do INSS as verbas que não remuneram o trabalho</h2>
+    <p class="sub rv">Aviso prévio indenizado, os 15 primeiros dias de afastamento por doença e outras verbas indenizatórias saem da base da contribuição patronal.</p>
+    <div class="svc-g">
+      <div class="rv">
+        <div class="tbl">
+          <div class="tr th"><span>ETAPA</span><span>SEM A GADES</span><span>COM A GADES</span></div>
+          <div class="tr"><span class="st"><i>1</i>Mapeia as rubricas</span><span class="no">Contribuição sobre tudo</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Verbas indenizatórias identificadas no eSocial</span></div>
+          <div class="tr"><span class="st"><i>2</i>Aplica as teses</span><span class="no">Tese sem respaldo</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Base em decisões do STJ e do STF</span></div>
+          <div class="tr"><span class="st"><i>3</i>Recupera o passado</span><span class="no">5 anos pagos a mais</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Valores corrigidos pela Selic</span></div>
+          <div class="tr"><span class="st"><i>4</i>Corrige o eSocial</span><span class="no">Guia maior que o devido</span><span class="yes"><i><svg class="ico"><use href="#i-check"/></svg></i>Economia na folha todo mês</span></div>
+        </div>
+        <p class="note">Além do valor dos últimos 5 anos, a correção das rubricas gera economia recorrente.</p>
+        <a class="btn btn-gold" href="#analise">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </div>
+      <aside class="side rv">
+        <h3>20%</h3>
+        <p>É a alíquota da contribuição patronal, que ainda soma RAT e terceiros. Cada verba excluída reduz a guia todo mês.</p>
+        <p class="k">Para quem</p>
+        <p>Empresas com muitos funcionários: indústria, saúde, vigilância, limpeza, call center e construção.</p>
+        <p class="k">O que fica com você</p>
+        <p>Aprovar as mudanças na folha.</p>
+        <p class="ref">Lei 8.212/1991, art. 22 · STJ, Tema 478.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plataforma">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eye">Plataforma Gades</p>
+      <h2 style="margin-top:14px">Assessoria com a precisão de um <span class="grad">software</span> e a atenção de um especialista</h2>
+      <p>A tecnologia faz a varredura. O especialista confere, define a tese e cuida da execução. Você acompanha tudo pelo painel.</p>
+    </div>
+    <div class="plat-g">
+      <div class="fl">
+        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg></span><div><b>Auditoria eletrônica</b><span>Cada nota fiscal e cada rubrica da folha conferidas contra a nossa base de teses.</span></div></div>
+        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg></span><div><b>Memória de cálculo</b><span>O relatório mostra como cada valor foi apurado, competência por competência.</span></div></div>
+        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-userck"/></svg></span><div><b>Revisão de especialista</b><span>Nenhum crédito sai sem conferência técnica e fundamento legal.</span></div></div>
+        <div class="fc rv"><span class="fi"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><div><b>Painel do cliente</b><span>Você acompanha o andamento e o valor recuperado a qualquer momento.</span></div></div>
+      </div>
+      <div class="rv">
+        <div class="bw" role="img" aria-label="Tela ilustrativa do painel do cliente Gades">
+          <div class="bw-h"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>app.gades.com.br</span></div>
+          <div class="bw-b">
+            <div class="bw-top"><b>Painel do cliente</b><span>Indústria Exemplo Ltda</span></div>
+            <div class="bw-k">
+              <div><small>Identificado</small><b>R$ 487.290,64</b></div>
+              <div><small>Recuperado</small><b style="color:#14774A">R$ 212.940,18</b></div>
+              <div><small>Em compensação</small><b style="color:#7E520A">R$ 151.060,10</b></div>
+            </div>
+            <div class="bw-t">
+              <div class="bw-r"><span>PIS/COFINS sobre insumos</span><span class="pi p-b">Relatório aprovado</span></div>
+              <div class="bw-r"><span>INSS sobre verbas indenizatórias</span><span class="pi p-q">Compensando</span></div>
+              <div class="bw-r"><span>Créditos sobre depreciação</span><span class="pi p-ok">Recuperado</span></div>
+              <div class="bw-r"><span>Due diligence de fornecedores</span><span class="pi p-n">Em análise</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="cap">Tela ilustrativa</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Razões para <span class="grad">confiar na Gades</span></h2>
+      <p>Um método feito para encontrar crédito com segurança, e não para prometer.</p>
+    </div>
+    <div class="wg">
+      <div class="wc rv" style="--bg:linear-gradient(135deg,#2D25F5,#3B32F5)"><b>60 meses</b><span>de escrituração auditados em cada diagnóstico</span></div>
+      <div class="wc rv" style="--bg:linear-gradient(135deg,#7B2FF0,#8E3FF2)"><b>100% das notas</b><span>conferidas item a item, sem amostragem</span></div>
+      <div class="wc rv" style="--bg:linear-gradient(135deg,#B0177E,#C0258F)"><b>7 bases fiscais</b><span>cruzadas: EFD-Contribuições, EFD ICMS/IPI, ECF, ECD, NF-e, eSocial e PGDAS-D</span></div>
+      <div class="wc rv" style="--bg:linear-gradient(135deg,#1565D8,#1E74E6)"><b>19 soluções</b><span>em três frentes: recuperar, blindar e preparar</span></div>
+      <div class="wc rv" style="--bg:linear-gradient(135deg,#4F2BE0,#5F3BEA)"><b>R$ 0</b><span>para fazer o diagnóstico completo</span></div>
+      <div class="wc rv" style="--bg:linear-gradient(135deg,#8E2BD0,#A23AE0)"><b>Selic</b><span>corrige cada real recuperado</span></div>
+    </div>
+    <div class="cta-c rv"><a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+  </div>
+</section>
+
+<section class="sec" id="historias">
+  <div class="wrap">
+    <div class="sh rv"><p class="eye">Grandes grupos</p><h2 style="margin-top:14px">Estrutura para atender <span class="grad">grupos econômicos</span></h2><p>Várias empresas, vários CNPJs e regimes diferentes. Um único time responsável, um relatório consolidado e a governança que a diretoria e o conselho exigem.</p></div>
+    <div class="hg">
+      <article class="hcard rv"><p class="hl">Visão consolidada</p><h3>Todas as empresas do grupo em um só diagnóstico</h3><p class="hq">Auditamos cada CNPJ, inclusive filiais e empresas de regimes diferentes, e entregamos o potencial do grupo em um relatório único, aberto por empresa e por tributo.</p><ul class="gg"><li>Lucro Real, Presumido e Simples no mesmo projeto</li><li>Prioridade definida por valor e por risco</li><li>Cronograma de execução por empresa</li></ul></article>
+      <article class="hcard rv"><p class="hl">Governança</p><h3>Cada valor com fundamento, cálculo e documento</h3><p class="hq">Nada é compensado sem a sua aprovação. Cada tese vem com fundamento legal, memória de cálculo e dossiê pronto para auditoria interna, auditoria externa ou fiscalização.</p><ul class="gg"><li>Aprovação por alçada, tese a tese</li><li>Dossiê técnico por crédito</li><li>Trilha completa do que foi feito</li></ul></article>
+      <article class="hcard rv"><p class="hl">Time dedicado</p><h3>Especialistas ao lado da sua controladoria</h3><p class="hq">Um responsável pelo projeto trabalha junto com contabilidade, controladoria, jurídico e TI do grupo, sem tirar ninguém da rotina.</p><ul class="gg"><li>Ponto de contato único</li><li>Reuniões periódicas de acompanhamento</li><li>Confidencialidade com NDA e LGPD</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:10px" aria-label="Comece agora">
+  <div class="wrap">
+    <div class="fin rv">
+      <div>
+        <h2>Sua empresa pagando só o que deve.</h2>
+        <div class="mini" aria-hidden="true">
+          <div class="bw-h"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+          <div class="mb">
+            <div class="mr"><span>PIS/COFINS sobre insumos</span><span>R$ 224.153,70</span></div>
+            <div class="mr"><span>INSS verbas indenizatórias</span><span>R$ 151.060,10</span></div>
+            <div class="mr"><span>Total a recuperar · exemplo</span><span>R$ 487.290,64</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p>A Gades cruza e analisa os dados fiscais da sua empresa, encontra o que foi pago a mais nos últimos 5 anos e cuida de tudo até o dinheiro voltar.</p>
+        <p>Sem software para aprender e sem tarefa extra para a sua equipe.</p>
+        <div class="acts">
+          <a class="btn btn-gold" href="#analise">Quero minha análise gratuita <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <a class="btn btn-out" href="https://wa.me/5543000000000">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec sup" id="acompanhamento">
+  <div class="wrap">
+    <div class="sh rv"><p class="eye">Acompanhamento</p><h2 style="margin-top:14px">A Gades não deixa <span class="grad">você na mão</span></h2><p>Do diagnóstico ao dinheiro no caixa, sua empresa tem um time técnico ao lado.</p></div>
+    <div class="spg">
+      <div class="spc rv"><span class="spi"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span><b class="grad">Sem custo</b><h3>Diagnóstico completo</h3><p>Relatório com valores e fundamentos dos últimos 5 anos antes de qualquer contratação.</p></div>
+      <div class="spc rv"><span class="spi"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><b class="grad">Com seu contador</b><h3>Trabalho em parceria</h3><p>Sua contabilidade continua no comando. As retificações são feitas em conjunto, sem retrabalho.</p></div>
+      <div class="spc rv"><span class="spi"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><b class="grad">Até o caixa</b><h3>Acompanhamento completo</h3><p>Status de cada crédito, retificação e compensação no painel do cliente, a qualquer momento.</p></div>
+    </div>
+    <div class="cta-c rv"><a class="btn btn-gold" href="#analise">Falar com especialista <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+  </div>
+</section>
+
+<section class="sec" id="duvidas">
+  <div class="wrap">
+    <div class="sh rv"><h2>Perguntas sobre a <span class="grad">Gades</span> e a recuperação tributária</h2></div>
+    <div class="fq">
+      <details class="rv"><summary>Vocês atendem grupos com várias empresas e CNPJs?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="ans">Sim. O diagnóstico cobre todas as empresas do grupo, mesmo em regimes diferentes, e o resultado vem consolidado, com a abertura por empresa e por tributo. A execução segue a prioridade que a diretoria definir.</p></details>
+      <details class="rv"><summary>Qual a diferença entre a Gades e um software de auditoria fiscal?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="ans">O software entrega a ferramenta, mas alguém da sua equipe ainda precisa operar, interpretar e decidir. Na Gades, nossos especialistas fazem o trabalho completo: auditam, validam as teses, calculam, retificam e acompanham as compensações. Você recebe o resultado.</p></details>
+      <details class="rv"><summary>O que é a análise gratuita?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="ans">É um diagnóstico dos últimos 5 anos da sua empresa. Cruzamos as obrigações fiscais que você já entrega ao Fisco para encontrar tributos pagos a mais e riscos de autuação. Você recebe um relatório com os valores e o fundamento de cada um, sem custo e sem compromisso.</p></details>
+      <details class="rv"><summary>Quanto custa contratar a Gades?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="ans">O diagnóstico não tem custo. Se encontrarmos valores a recuperar, apresentamos a proposta junto com o relatório, e você decide se quer seguir.</p></details>
+      <details class="rv"><summary>Preciso trocar de contador?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="ans">Não. Trabalhamos junto com a sua contabilidade: ela exporta os arquivos que já gera e participa das retificações. Sem retrabalho para ninguém.</p></details>
+      <details class="rv"><summary>É seguro enviar os arquivos da minha empresa?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="ans">Sim. Os dados são usados apenas na análise, com acesso restrito à equipe responsável e tratamento conforme a LGPD.</p></details>
+      <details class="rv"><summary>Recuperar imposto chama atenção da Receita?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="ans">Retificar e compensar é direito do contribuinte. O que gera problema é crédito sem fundamento. Por isso cada valor que apresentamos vem com a lei, a decisão e os documentos que o sustentam.</p></details>
+      <details class="rv"><summary>Empresa do Simples Nacional também pode recuperar?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="ans">Pode. O caso mais comum é de quem revende produtos monofásicos ou com ICMS-ST e paga esses tributos de novo no DAS. A correção é feita no PGDAS-D e recupera os últimos 5 anos.</p></details>
+      <details class="rv"><summary>Em quanto tempo o dinheiro volta?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="ans">A compensação pode ser feita logo depois das retificações, abatendo os próximos impostos. Restituições em dinheiro seguem o prazo da Receita. O relatório já mostra o caminho de cada crédito.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="conteudos" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rv"><p class="eye">Blog da Gades</p><h2 style="margin-top:14px">Novidades no <span class="grad">Blog</span></h2></div>
+    <div class="posts">
+      <a class="post rv" href="blog.html#stf-exclui-iss-pis-cofins"><div class="thumb t1"><span class="tg">Notícias · STF</span><span class="bt">BLOG</span><span class="art">6×5</span></div><div class="pt"><h3>STF tira o ISS da base do PIS e da Cofins: o que muda para quem presta serviços</h3><span>LEIA COMPLETO ›</span></div></a>
+      <a class="post rv" href="blog.html#cbs-2027-fim-pis-cofins" style="transition-delay:.08s"><div class="thumb t2"><span class="tg">Reforma Tributária</span><span class="bt">BLOG</span><span class="art">2027</span></div><div class="pt"><h3>Em janeiro começa a CBS: PIS e Cofins deixam de existir</h3><span>LEIA COMPLETO ›</span></div></a>
+      <a class="post rv" href="blog.html#simples-puro-ou-hibrido-2027" style="transition-delay:.16s"><div class="thumb t3"><span class="tg">Simples Nacional</span><span class="bt">BLOG</span><span class="art">20/12</span></div><div class="pt"><h3>Simples puro ou híbrido: ainda dá para rever a escolha do IBS e da CBS para 2027</h3><span>LEIA COMPLETO ›</span></div></a>
+    </div>
+    <div class="cta-c rv"><a class="btn btn-out" href="blog.html">Ver todas as matérias do blog <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+  </div>
+</section>
+
+<section class="sec proc" id="como-funciona">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eye">Assessoria Gades</p>
+      <h2 style="margin-top:14px">Assessoria tributária para os <span class="grad">três tempos</span> da sua empresa</h2>
+      <p>Recuperar o que já passou, proteger o que está acontecendo e preparar o que vem. É o que a Gades faz por você, do diagnóstico ao dinheiro no caixa.</p>
+    </div>
+    <div class="ln" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div>
+    <div class="pg">
+      <div class="pc rv"><div class="vis"><div class="sq" id="sq"></div></div><p class="pk">Passado</p><h3>Recupero o passado</h3><p><b class="gl">60 competências.</b> Auditamos os últimos 5 anos, ainda dentro do prazo, e trazemos de volta o que foi pago a mais, corrigido pela Selic.</p></div>
+      <div class="pc rv"><div class="vis"><div class="cyc"><span class="cc">o mês</span><span class="pl">Audita</span><span class="pl">Valida</span><span class="pl">Corrige</span><span class="pl">Documenta</span></div></div><p class="pk">Presente</p><h3>Blindo o presente</h3><p><b class="gl">Fiscalização 2026.</b> Corrigimos as inconsistências antes da Receita, enquanto a autorregularização ainda afasta a multa de 75%.</p></div>
+      <div class="pc rv"><div class="vis"><div class="br3" id="br3"></div></div><p class="pk">Futuro</p><h3>Preparo o futuro</h3><p><b class="gl">2027 a 2033.</b> Medimos o impacto da CBS e do IBS e ajustamos sistemas e notas para a transição.</p></div>
+    </div>
+    <div class="quiz rv" id="quiz">
+      <div class="qz-l"><p class="eye">Diagnóstico rápido</p><h3>Descubra em 1 minuto onde sua empresa pode recuperar</h3><p>Duas perguntas e você vê as frentes com mais potencial para o seu perfil.</p></div>
+      <div class="qz-r" id="qzBox" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="topics" aria-label="Assuntos do blog">
+  <div class="wrap">
+    <p class="eye">Assuntos do <a href="blog.html" style="text-decoration:underline">blog</a></p>
+    <div class="tchips"><a href="blog.html#tese-do-seculo-ainda-da">Recuperação tributária</a><a href="blog.html#autorregularizacao-antes-da-multa">Blindagem fiscal</a><a href="blog.html#cbs-2027-fim-pis-cofins">Reforma Tributária</a><a href="blog.html#ano-de-teste-cbs-ibs-2026">CBS e IBS</a><a href="blog.html#simples-puro-ou-hibrido-2027">Simples Nacional</a><a href="blog.html#monofasico-simples-nacional">Monofásico</a><a href="blog.html#stf-exclui-iss-pis-cofins">ISS fora do PIS/Cofins</a><a href="blog.html#inss-verbas-indenizatorias">INSS sobre a folha</a><a href="blog.html#creditos-de-insumos-pis-cofins">Créditos de insumos</a><a href="blog.html#grupos-economicos-na-reforma">Grupos econômicos</a><a href="blog.html#prazo-de-5-anos">Compensação e PER/DCOMP</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-g">
+      <div>
+        <a class="logo" href="#inicio" aria-label="Gades, voltar ao início"><svg width="34" height="34" aria-hidden="true"><use href="#mkt"/></svg><span class="wm"><b>GADES</b><small>ASSESSORIA TRIBUTÁRIA</small></span></a>
+        <p>Assessoria em recuperação tributária e inteligência fiscal para empresas.</p>
+        <p class="addr">[Endereço]<br>Londrina · PR · [CEP]<br>(43) 0000-0000<br>contato@gades.com.br</p>
+        <div class="soc">
+          <a href="#topo" aria-label="LinkedIn da Gades"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a>
+          <a href="#topo" aria-label="YouTube da Gades"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg></a>
+          <a href="#topo" aria-label="Instagram da Gades"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="https://wa.me/5543000000000" aria-label="WhatsApp da Gades"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Soluções</h4><ul><li><a href="#recuperacao">Para recuperar créditos</a></li><li><a href="#blindagem">Para blindar a empresa em 2026</a></li><li><a href="#reforma">Para a Reforma Tributária</a></li><li><a href="#simples">Para o Simples Nacional</a></li><li><a href="#folha">Para a folha de pagamento</a></li><li><a href="#frentes"><b>Ver todas as soluções</b></a></li></ul></div>
+      <div><h4>Conteúdos</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="#historias">Atendimento a grandes grupos</a></li><li><a href="#duvidas">Perguntas frequentes</a></li></ul></div>
+      <div><h4>Já sou cliente</h4><ul><li><a href="#topo">Entrar no painel</a></li><li><a href="https://wa.me/5543000000000">Falar com meu especialista</a></li></ul><h4 style="margin-top:26px">Empresa</h4><ul><li><a href="#topo">Quem somos</a></li><li><a href="#analise">Agendar análise</a></li><li><a href="#topo">Trabalhe conosco</a></li></ul></div>
+      <div><h4>Legal e privacidade</h4><ul><li><a href="#topo">Política de privacidade</a></li><li><a href="#topo">Termos de uso</a></li><li><a href="#topo">LGPD</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> Gades Assessoria Tributária · CNPJ [00.000.000/0001-00] · Todos os direitos reservados</span></div>
+  </div>
+</footer>
+
+<nav class="bbar" aria-label="Contato rápido">
+  <span class="lbl">Fale com a gente:</span>
+  <a class="tel" href="tel:+554300000000"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Ligue para</a>
+  <a class="sup" href="#duvidas"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Dúvidas</a>
+  <a class="wa" href="https://wa.me/5543000000000"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Especialista</a>
+</nav>
+
+<div class="cpanel" id="cpanel" role="dialog" aria-label="Análise gratuita" hidden>
+  <button class="cpx" id="cpx" type="button" aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="chat" id="chat">
+      <div class="chat-h">
+        <span class="av"><svg width="26" height="26" aria-hidden="true"><use href="#mk2"/></svg></span>
+        <div><b>Assistente Gades</b><small>Análise gratuita</small></div>
+      </div>
+      <div class="chat-b" id="chatB" aria-live="polite"></div>
+      <form class="chat-f" id="chatF">
+        <label for="chatI">Sua resposta</label>
+        <input id="chatI" type="text" placeholder="Aguarde..." disabled>
+        <button id="chatS" type="submit" aria-label="Enviar resposta" disabled><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></button>
+      </form>
+    </div>
+  <p class="chat-note">Demonstração: envio ao CRM ainda não conectado.</p>
+</div>
+<div class="pop" id="pop" role="dialog" aria-label="Convite para análise gratuita">
+  <button class="px" id="popX" type="button" aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <span class="pav"><svg width="22" height="22" aria-hidden="true"><use href="#mk2"/></svg></span>
+  <p>Oi! Que tal uma <b>análise gratuita</b> dos impostos da sua empresa?</p><p style="margin-top:6px;font-size:14px">Escolha a melhor opção abaixo:</p>
+  <div class="po">
+    <a href="#analise" id="popGo">Quero minha análise gratuita</a>
+    <a href="#topo">Já sou cliente e preciso de ajuda</a>
+  </div>
+  <small>Seus dados são tratados conforme a LGPD.</small>
+</div>
+<button class="bub" id="bub" type="button" aria-label="Abrir atendimento" aria-controls="pop" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></button>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="mp" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="mx" id="mClose" type="button" aria-label="Fechar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- conteúdo ---------- */
+const FAIXA1=['Análise gratuita','Últimos 5 anos','Correção pela Selic','Sem compromisso','Especialista do início ao fim'];
+const FAIXA2=['Recuperar o passado','Blindar o presente','Preparar para a Reforma','Sem software para aprender','Sem tarefa extra para a equipe'];
+const SETORES=[['factory','Indústria'],['store','Comércio e varejo'],['box','Distribuidoras'],['truck','Transportadoras'],['heart','Saúde e clínicas'],['pill','Farmácias'],['car','Autopeças'],['sprout','Agronegócio'],['brief','Prestadoras de serviço'],['bag','Supermercados']];
+const SOL=[
+ {n:1,f:'A',t:'Diagnóstico de impacto da Reforma',d:'Mede o efeito da CBS, do IBS e do Imposto Seletivo na carga, nos preços e nos contratos.'},
+ {n:2,f:'A',t:'Saldo credor de PIS/COFINS para a CBS',d:'Confere o lastro dos créditos acumulados antes da migração para o novo tributo.'},
+ {n:3,f:'A',t:'Adequação de ERP e notas fiscais',d:'Parametriza sistema e emissão de notas para as novas validações de CBS e IS.'},
+ {n:4,f:'A',t:'Regimes específicos (DeRE)',d:'Enquadramento correto para combustíveis, saúde, imóveis, cooperativas e outros setores.'},
+ {n:5,f:'B',t:'Due diligence de fornecedores',d:'Evita a glosa de créditos de notas emitidas por empresas irregulares.'},
+ {n:6,f:'B',t:'Correção preventiva de EFD-Contribuições',d:'Saneia PIS/COFINS antes das ações da Receita, sem multa de ofício.'},
+ {n:7,f:'B',t:'Prejuízos fiscais e base negativa',d:'Confere os saldos do e-Lalur e do e-Lacs antes de compensar.'},
+ {n:8,f:'B',t:'ECF retificadoras',d:'Monta o dossiê técnico das retificações que aumentaram prejuízo fiscal.'},
+ {n:9,f:'B',t:'Dedutibilidade de JCP',d:'Recalcula os juros sobre capital próprio conforme a Lei 14.789/2023.'},
+ {n:10,f:'B',t:'Lei do Bem (P&D)',d:'Revisa a documentação que sustenta as exclusões com pesquisa e inovação.'},
+ {n:11,f:'B',t:'Conformidade no Simples Nacional',d:'Cruza o faturamento declarado com notas, cartão, PIX e bancos.'},
+ {n:12,f:'B',t:'Requisitos da CPRB',d:'Garante as condições para manter a desoneração da folha até 2027.'},
+ {n:13,f:'C',t:'Créditos de PIS/COFINS sobre insumos',d:'Aproveita créditos de manutenção, EPIs, fretes, energia e outros insumos.'},
+ {n:14,f:'C',t:'ISS fora da base de PIS/COFINS',d:'Tese que segue a lógica da exclusão do ICMS, em julgamento no STF.'},
+ {n:15,f:'C',t:'PIS/COFINS fora da própria base',d:'Tese do cálculo “por dentro”, com repercussão geral no STF.'},
+ {n:16,f:'C',t:'Créditos sobre depreciação',d:'Crédito sobre máquinas e bens usados na atividade da empresa.'},
+ {n:17,f:'C',t:'Monofásicos no atacado e varejo',d:'Auditoria item a item das notas para achar revendas tributadas por engano.'},
+ {n:18,f:'C',t:'Verbas indenizatórias (INSS)',d:'Exclui da contribuição patronal verbas que não remuneram o trabalho.'},
+ {n:19,f:'C',t:'Monofásico e ICMS-ST no Simples',d:'Para de pagar no DAS o que já foi recolhido e recupera 5 anos.'}
+];
+
+
+/* ---------- tema claro / escuro ---------- */
+const tgl=$('#tgl');
+const setTheme=t=>{document.documentElement.dataset.theme=t;const l=t==='light';
+  tgl.setAttribute('aria-pressed',String(l));tgl.setAttribute('aria-label',l?'Voltar para fundo preto':'Mudar para fundo branco');
+  tgl.innerHTML=`<svg class="ico" aria-hidden="true"><use href="#i-${l?'moon':'sun'}"/></svg>`;
+  try{localStorage.setItem('gades-tema',t)}catch(e){}};
+setTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
+tgl.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light'));
+/* ---------- cabeçalho ---------- */
+const hdr=$('.hdr'),burger=$('#burger'),nav=$('#nav');
+const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>8);
+onScroll();addEventListener('scroll',onScroll,{passive:true});
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',String(o))});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+
+/* ---------- faixas e setores ---------- */
+const faixa=a=>{const s=`<div class="rib-s">${a.map(t=>`<span>${t}</span>`).join('')}</div>`;return s+s};
+$('#rib1').innerHTML=faixa(FAIXA1);$('#rib2').innerHTML=faixa(FAIXA2);
+(function(){const set=SETORES.map(([i,l])=>`<span class="sc"><svg class="ico" aria-hidden="true"><use href="#i-${i}"/></svg>${l}</span>`).join('');
+  $('#marq').innerHTML=`<div class="marq-s">${set}</div><div class="marq-s" aria-hidden="true">${set}</div>`})();
+
+/* ---------- visuais do processo ---------- */
+(function(){let h='';for(let i=0;i<60;i++){const c=i%12;h+=`<i style="opacity:${(.16+c/11*.84).toFixed(2)}"></i>`}$('#sq').innerHTML=h;
+  const hs=[30,44,52,48,70,84,108];$('#br3').innerHTML=hs.map((v,i)=>`<i data-y="${2027+i}" style="height:${v}px"></i>`).join('')})();
+
+
+/* ---------- diagnóstico rápido ---------- */
+(function(){const box=$('#qzBox');let reg='';
+const REC={'Simples Nacional':['Monofásico e ICMS-ST pagos de novo no DAS','Conformidade do faturamento (cartão e PIX)','Preparação para a CBS e o IBS'],'Lucro Presumido':['INSS sobre verbas indenizatórias','Exclusões da base de PIS/COFINS','Blindagem da EFD-Contribuições antes de 2026'],'Lucro Real':['Créditos de PIS/COFINS sobre insumos e depreciação','INSS sobre verbas indenizatórias','Saldo credor antes da migração para a CBS'],'Não sei':['Diagnóstico completo das 19 soluções','Identificação do regime e das teses aplicáveis']};
+const SET={'Indústria':'Créditos sobre insumos costumam ser o maior valor.','Comércio e varejo':'Produtos monofásicos e ICMS-ST são o ponto de atenção.','Serviços':'Folha de pagamento e exclusões da base são o foco.','Saúde':'Folha e regimes específicos da Reforma pesam mais.','Transporte':'Créditos sobre insumos e depreciação de frota.','Outro':'A análise mostra onde está o maior potencial.'};
+function q1(){reg='';box.innerHTML=`<p class="qs">Pergunta 1 de 2</p><h4>Qual é o regime tributário da empresa?</h4><div class="qz-o">${Object.keys(REC).map(r=>`<button type="button" data-r="${r}">${r}</button>`).join('')}</div>`}
+function q2(){box.innerHTML=`<p class="qs">Pergunta 2 de 2</p><h4>Qual é o setor principal?</h4><div class="qz-o">${Object.keys(SET).map(r=>`<button type="button" data-s="${r}">${r}</button>`).join('')}</div><div class="qf"><button class="qb" type="button" data-back>← Voltar</button></div>`}
+function res(st){box.innerHTML=`<p class="qs">Resultado · ${reg} · ${st}</p><h4>Onde sua empresa tem mais potencial</h4><ul>${REC[reg].map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin-top:12px;font-size:13.5px;color:#4A4740">${SET[st]}</p><div class="qf"><button class="qb" type="button" data-restart>Refazer</button><a class="btn btn-gold btn-sm" href="#analise">Próxima etapa →</a></div>`}
+box.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){reg=r.dataset.r;q2();return}const st=e.target.closest('[data-s]');if(st){res(st.dataset.s);return}if(e.target.closest('[data-back]')||e.target.closest('[data-restart]'))q1()});
+q1()})();
+/* ---------- prazo de prescrição pela data de hoje ---------- */
+(function(){const now=new Date(),comp=new Date(now.getFullYear()-5,now.getMonth(),1),mes=comp.toLocaleDateString('pt-BR',{month:'long'});
+  $('#svcComp').textContent=`a competência de ${mes} de ${comp.getFullYear()}.`;$('#yr').textContent=now.getFullYear()})();
+
+/* ---------- animações de entrada ---------- */
+function countTo(el,to,dur,fmt){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/dur);el.textContent=fmt(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+if(!reduce)setTimeout(()=>countTo($('#tot'),487290.64,1800,brl),300);
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');io.unobserve(t);if(t.id==='chat')startChat()}),{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
+$$('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+/* ---------- chat de análise gratuita ---------- */
+const chatB=$('#chatB'),chatF=$('#chatF'),chatI=$('#chatI'),chatS=$('#chatS');
+const lead={};let step=0,busy=false,started=false;
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1).toLowerCase();
+const digits=v=>v.replace(/\D/g,'');
+const maskCnpj=v=>{const d=digits(v).slice(0,14);let o=d.slice(0,2);if(d.length>2)o+='.'+d.slice(2,5);if(d.length>5)o+='.'+d.slice(5,8);if(d.length>8)o+='/'+d.slice(8,12);if(d.length>12)o+='-'+d.slice(12);return o};
+const maskTel=v=>{const d=digits(v).slice(0,11);if(!d)return'';let o='('+d.slice(0,2);if(d.length>2){const mid=d.length>10?7:6;o+=') '+d.slice(2,mid);if(d.length>mid)o+='-'+d.slice(mid)}return o};
+function cnpjOk(v){const c=digits(v);if(c.length!==14||/^(\d)\1+$/.test(c))return false;
+  const dv=n=>{const w=n===12?[5,4,3,2,9,8,7,6,5,4,3,2]:[6,5,4,3,2,9,8,7,6,5,4,3,2];const s=w.reduce((a,x,i)=>a+x*+c[i],0)%11;return s<2?0:11-s};
+  return dv(12)===+c[12]&&dv(13)===+c[13]}
+const scrollChat=()=>{chatB.scrollTop=chatB.scrollHeight};
+function addMsg(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chatB.appendChild(d);scrollChat()}
+async function bot(text){busy=true;const t=document.createElement('div');t.className='msg bot typing';t.innerHTML='<i></i><i></i><i></i>';chatB.appendChild(t);scrollChat();
+  await wait(reduce?150:Math.min(1300,520+text.length*9));t.remove();addMsg(text,'bot');busy=false}
+function setInput(o){chatI.value='';chatI.placeholder=o.ph||'';chatI.inputMode=o.im||'text';chatI.autocomplete=o.ac||'off';chatI.maxLength=o.max||60;chatI.dataset.mask=o.mask||'';chatI.disabled=!!o.off;chatS.disabled=!!o.off}
+const focusI=()=>{try{chatI.focus({preventScroll:true})}catch(e){}};
+const askCnpj=()=>setInput({ph:'00.000.000/0000-00',im:'numeric',mask:'cnpj',max:18});
+const askTel=()=>setInput({ph:'(43) 90000-0000',im:'tel',ac:'tel',mask:'tel',max:15});
+chatI.addEventListener('input',()=>{const m=chatI.dataset.mask;if(m==='cnpj')chatI.value=maskCnpj(chatI.value);if(m==='tel')chatI.value=maskTel(chatI.value)});
+async function startChat(){if(started)return;started=true;setInput({ph:'Aguarde...',off:true});
+  await bot('Olá! Que bom ter você aqui.');
+  await bot('São 4 perguntas rápidas para preparar sua análise gratuita. Como podemos te chamar?');
+  setInput({ph:'Digite seu nome...',ac:'given-name',max:60})}
+function showChoices(opts,onPick){const q=document.createElement('div');q.className='qr';
+  opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.addEventListener('click',()=>{q.remove();onPick(o)});q.appendChild(b)});
+  chatB.appendChild(q);scrollChat()}
+const REG={'Simples Nacional':'Boa! No Simples, o caso mais comum é imposto de produto monofásico pago de novo no DAS.','Lucro Presumido':'Certo! No Presumido costumamos encontrar valores na folha e em exclusões da base de PIS/COFINS.','Lucro Real':'Perfeito. No Lucro Real há muitas oportunidades em créditos de insumos e depreciação.','Não sei':'Sem problema, a gente descobre isso na análise.'};
+/* Ponto de integração: na versão publicada, enviar o lead para o CRM ou webhook aqui. */
+function enviarLead(dados){/* fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)}) */}
+chatF.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const v=chatI.value.trim();if(!v)return;
+  if(step===0){
+    if(v.length<2)return;lead.nome=v;lead.primeiro=cap(v.split(/\s+/)[0]);addMsg(v,'me');setInput({off:true});step=1;
+    await bot(`Prazer, ${lead.primeiro}! Qual é o CNPJ da sua empresa?`);askCnpj();focusI();
+  }else if(step===1){
+    addMsg(v,'me');setInput({off:true});
+    if(!cnpjOk(v)){await bot('Hmm, esse CNPJ não parece válido. Pode conferir os números?');askCnpj();focusI();return}
+    lead.cnpj=v;step=2;await bot('Ótimo. E qual é o regime tributário da empresa?');setInput({ph:'Escolha uma opção acima',off:true});
+    showChoices(Object.keys(REG),async r=>{lead.regime=r;addMsg(r,'me');step=3;await bot(REG[r]);await bot('Para finalizar: qual é o seu WhatsApp com DDD?');askTel();focusI()});
+  }else if(step===3){
+    addMsg(v,'me');setInput({off:true});
+    if(digits(v).length<10){await bot('Acho que faltou o DDD. Pode digitar o número completo?');askTel();focusI();return}
+    lead.whatsapp=v;step=4;enviarLead(lead);
+    await bot(`Tudo certo, ${lead.primeiro}! Um especialista da Gades vai te chamar no WhatsApp para combinar o envio dos arquivos.`);
+    await bot('A análise é gratuita e sem compromisso. Até já!');setInput({ph:'Análise solicitada',off:true});
+    showChoices(['Recomeçar'],()=>{chatB.innerHTML='';step=0;started=false;startChat()});
+  }
+});
+
+
+/* ---------- balão de atendimento ---------- */
+const pop=$('#pop'),bub=$('#bub');let popClosed=false;
+const showPop=v=>{pop.classList.toggle('show',v);bub.setAttribute('aria-expanded',String(v))};
+bub.addEventListener('click',()=>showPop(!pop.classList.contains('show')));
+$('#popX').addEventListener('click',()=>{popClosed=true;showPop(false)});
+$('#popGo').addEventListener('click',()=>{showPop(false);startChat()});
+
+
+/* ---------- catálogo das 19 soluções ---------- */
+const modal=$('#modal'),mBody=$('#mBody');let lastFocus=null,catTab='C';
+function catHTML(){const tabs=[['C','Recuperar',7],['B','Blindar',8],['A','Preparar',4]];
+  return `<p class="eye">Catálogo completo</p><h3 id="mTitle">19 soluções em três frentes</h3><p class="lead">Recuperar o que foi pago a mais, blindar o presente e preparar o futuro. A análise gratuita mostra quais se aplicam à sua empresa.</p>
+  <div class="mtabs" role="tablist">${tabs.map(([k,l,c])=>`<button type="button" role="tab" aria-selected="${k===catTab}" data-tab="${k}">${l} · ${c}</button>`).join('')}</div>
+  <ul class="mlist">${SOL.filter(s=>s.f===catTab).map(s=>`<li><span class="kk">${String(s.n).padStart(2,'0')}</span><div><b>${s.t}</b><span>${s.d}</span></div></li>`).join('')}</ul>
+  <div class="cta-c" style="justify-content:flex-start;margin-top:26px"><a class="btn btn-gold" href="#analise" data-close>Fazer minha análise gratuita</a></div>`}
+function openModal(){mBody.innerHTML=catHTML();if(!modal.classList.contains('open')){lastFocus=document.activeElement;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#mClose').focus()}}
+function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus)lastFocus.focus({preventScroll:true})}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-cat]')){catTab='C';openModal();return}
+  const t=e.target.closest('[data-tab]');if(t){catTab=t.dataset.tab;openModal();return}
+  if(e.target.closest('[data-close]')){closeModal();startChat()}
+});
+$('#mClose').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+/* ---------- painel do chat ---------- */
+const cpanel=$('#cpanel');
+function openChat(){cpanel.hidden=false;showPop(false);startChat();setTimeout(()=>{if(!chatI.disabled)focusI()},600)}
+$('#cpx').addEventListener('click',()=>{cpanel.hidden=true});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#analise"]');if(a){e.preventDefault();if(modal.classList.contains('open'))closeModal();openChat()}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal.classList.contains('open'))closeModal();else if(pop.classList.contains('show'))showPop(false)}});
+</script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<script>try{var t=localStorage.getItem("gades-tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog da Gades</title>
+<meta name="description" content="Notícias e análises sobre recuperação tributária, Reforma Tributária, Simples Nacional, folha de pagamento e blindagem fiscal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Familjen+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: sóbrio, editorial, para diretoria financeira
+   IDEA: caderno de economia de um jornal, com a marca Gades
+   PICTURE: manchete principal em destaque com faixa dourada
+   COLOUR and TYPE: preto, branco e dourado; Familjen Grotesk + Manrope, como o site
+   LAYOUT: manchete, filtros, grade de matérias; leitura em coluna única */
+:root{--bg:#0A0A0A;--bg2:#121212;--card:#151515;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--tx:#fff;--tx2:#D2D2D2;--tx3:#9A9A9A;--g1:#E9C77B;--g2:#D4A64A;--g3:#A97B2C;--on:#0A0A0A}
+html[data-theme="light"]{--bg:#FFFFFF;--bg2:#F7F5EF;--card:#FFFFFF;--line:rgba(0,0,0,.09);--line2:rgba(0,0,0,.16);--tx:#0A0A0A;--tx2:#3A3A3A;--tx3:#6B6B6B;--g1:#D9AE55;--g2:#B8862F;--g3:#8C6420}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--tx);font:17.5px/1.68 'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:'Familjen Grotesk','Manrope',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:8px}
+
+/* cabeçalho */
+.hdr{position:sticky;top:0;z-index:50;background:#fff;color:#0A0A0A;border-bottom:1px solid #ECE8DF}
+.hdr .wrap{display:flex;align-items:center;gap:18px;height:72px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:21px;letter-spacing:.04em}
+.logo small{font-size:8.5px;letter-spacing:.27em;margin-top:6px;font-weight:700;color:#A97B2C}
+.hdr .sep{width:1px;height:28px;background:#E3DED3}
+.hdr .bl{font-weight:700;font-size:16px}
+.hdr nav{margin-left:auto;display:flex;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #E3DED3;font-weight:700;font-size:14.5px}
+.back:hover{border-color:#B8862F;background:#FBF6EA}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#D4A64A;color:#0A0A0A;font-weight:800;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase}
+.cta:hover{background:#E2B860}
+.tgl{width:44px;height:44px;border-radius:12px;border:1px solid #E3DED3;background:#fff;color:#0A0A0A;display:grid;place-items:center;cursor:pointer}
+.tgl:hover{border-color:#B8862F;background:#FBF6EA}
+@media(max-width:820px){.hdr .sep,.hdr .bl,.cta{display:none}.back span{display:none}.back{padding:0 13px}}
+
+/* topo do blog */
+.top{padding:64px 0 36px;background:radial-gradient(700px 400px at 0% 0%,rgba(212,166,74,.14),transparent 70%),var(--bg)}
+.kick{font-size:13.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--g2)}
+.top h1{font-size:clamp(2.2rem,4.6vw,3.4rem);margin-top:12px}
+.top .sub{margin-top:14px;font-size:clamp(1.05rem,1.5vw,1.22rem);color:var(--tx2);max-width:720px}
+
+/* manchete */
+.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line2);background:var(--card);margin-top:36px;transition:border-color .25s}
+.lead:hover{border-color:var(--g2)}
+.lead .art{position:relative;min-height:320px;background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));color:#0A0A0A;padding:34px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.lead .art::after{content:"";position:absolute;right:-90px;bottom:-110px;width:340px;height:340px;border:44px solid rgba(10,10,10,.08);border-radius:50%}
+.lead .big{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(3.4rem,8vw,6.2rem);line-height:.9;letter-spacing:-.02em}
+.lead .art small{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.lead .tx{padding:34px;display:flex;flex-direction:column;gap:14px}
+.lead h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.lead p{color:var(--tx2)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--tx3);font-weight:600}
+.meta .cat{color:var(--g2);font-weight:800}
+.more{margin-top:auto;font-weight:800;color:var(--g2);display:inline-flex;align-items:center;gap:6px}
+@media(max-width:860px){.lead{grid-template-columns:1fr}.lead .art{min-height:200px}}
+
+/* filtros */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:44px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--tx2);cursor:pointer;font-weight:600;font-size:14.5px}
+.chips button:hover{border-color:var(--g2)}
+.chips button[aria-pressed="true"]{background:var(--g2);border-color:var(--g2);color:#0A0A0A;font-weight:800}
+.search{margin-left:auto;position:relative;flex:0 1 300px}
+.search input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--tx);padding:0 14px 0 42px;font:inherit;font-size:16px}
+.search input:focus{outline:none;border-color:var(--g2);box-shadow:0 0 0 4px rgba(212,166,74,.18)}
+.search .ico{position:absolute;left:13px;top:13px;color:var(--tx3)}
+@media(max-width:700px){.search{margin-left:0;flex:1 1 100%}}
+
+/* grade */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:90px}
+.card{display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--line);background:var(--card);overflow:hidden;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--g2);transform:translateY(-2px)}
+.card .th{height:120px;padding:18px 22px;display:flex;align-items:flex-end;justify-content:space-between;background:var(--bg2);border-bottom:1px solid var(--line);position:relative}
+.card .th b{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:40px;line-height:.9;color:var(--g2)}
+.card .th span{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
+.card.hot .th{background:linear-gradient(135deg,var(--g1),var(--g3))}
+.card.hot .th b,.card.hot .th span{color:#0A0A0A}
+.card .bd{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:20px;line-height:1.3}
+.card p{font-size:15.5px;color:var(--tx2)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--tx3)}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+
+/* matéria */
+.post{max-width:780px;margin:0 auto;padding:48px 24px 40px}
+.crumb{font-size:14.5px;color:var(--tx3);font-weight:600;display:flex;gap:8px;flex-wrap:wrap}
+.crumb a{color:var(--g2)}
+.post h1{font-size:clamp(2rem,4.2vw,3rem);margin-top:18px}
+.post .dek{margin-top:16px;font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--tx2);line-height:1.6}
+.post .meta{margin-top:20px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.body{margin-top:28px}
+.body p{margin:0 0 20px;color:var(--tx)}
+.body h2{font-size:1.5rem;margin:38px 0 14px}
+.body ul{margin:0 0 22px;padding-left:22px}
+.body li{margin-bottom:8px}
+.body li::marker{color:var(--g2)}
+.body strong{color:var(--tx)}
+.body .box{border:1px solid var(--line2);border-left:4px solid var(--g2);border-radius:14px;padding:18px 20px;margin:0 0 24px;background:var(--bg2)}
+.body .box p:last-child{margin:0}
+.src{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--tx3)}
+.src b{display:block;color:var(--tx);margin-bottom:8px}
+.src ul{margin:0;padding-left:20px}
+.src a{color:var(--g2);text-decoration:underline;text-underline-offset:3px}
+.note{margin-top:18px;font-size:13.5px;color:var(--tx3)}
+.endcta{margin-top:40px;border-radius:22px;padding:30px;background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));color:#0A0A0A;display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between}
+.endcta h3{font-size:1.5rem;max-width:460px}
+.endcta a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:#0A0A0A;color:#fff;font-weight:800}
+.rel{max-width:1200px;margin:0 auto;padding:10px 24px 90px}
+.rel h2{font-size:1.5rem;margin-bottom:20px}
+.rel .grid{padding-bottom:0}
+
+/* rodapé */
+.ft{border-top:1px solid var(--line);padding:34px 0 40px;font-size:14.5px;color:var(--tx3)}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+.ft a{color:var(--g2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mkt" viewBox="0 0 64 64"><path d="M42 14H14V50H50V34H34" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square"/><rect x="50" y="10" width="8" height="8" fill="#D4A64A"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+</defs></svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Gades Assessoria Tributária, ir para o site">
+      <svg width="34" height="34" aria-hidden="true"><use href="#mkt"/></svg>
+      <span class="wm"><b>GADES</b><small>ASSESSORIA TRIBUTÁRIA</small></span>
+    </a>
+    <span class="sep" aria-hidden="true"></span><a class="bl" href="#">Blog</a>
+    <nav aria-label="Blog">
+      <a class="back" href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg><span>Voltar ao site</span></a>
+      <a class="cta" href="index.html">Agendar análise</a>
+      <button class="tgl" id="tgl" type="button" aria-label="Mudar para fundo branco"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<footer class="ft">
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Gades Assessoria Tributária · Londrina · PR</span>
+    <span><a href="index.html">Site</a> · <a href="#">Todas as matérias</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const POSTS=[
+{s:'stf-exclui-iss-pis-cofins',c:'Notícias',d:'2026-10-23',m:6,hot:1,art:'6×5',t:'STF tira o ISS da base do PIS e da Cofins: o que muda para quem presta serviços',x:'Por 6 votos a 5, o Supremo concluiu o Tema 118 a favor dos contribuintes. A modulação dos efeitos ainda será decidida, e é ela que vai definir quanto do passado pode ser recuperado.',
+b:`<p>Em 21 de outubro de 2026, o Supremo Tribunal Federal concluiu o julgamento do Tema 118 da repercussão geral (RE 592.616) e decidiu, por 6 votos a 5, que o ISS não compõe a base de cálculo do PIS e da Cofins. É a mesma lógica da chamada "tese do século" (Tema 69), que em 2017 retirou o ICMS dessa base: o imposto municipal apenas passa pelo caixa da empresa e não é receita dela.</p>
+<h2>O que ainda está em aberto</h2>
+<p>O Tribunal decidiu o mérito, mas deixou a <strong>modulação dos efeitos</strong> para a fase de embargos de declaração. Isso significa que ainda não se sabe a partir de quando a decisão vale e quem poderá recuperar o que pagou a mais nos últimos anos. Logo após o julgamento, a Fazenda Nacional pediu a suspensão nacional dos processos sobre o tema até essa definição.</p>
+<div class="box"><p><strong>Por que isso importa:</strong> no Tema 69, o STF limitou os efeitos da decisão e preservou o direito de quem já tinha ação ajuizada até a data do julgamento. Se algo parecido acontecer no Tema 118, quem esperar a modulação para agir pode perder o passado.</p></div>
+<h2>Quem é afetado</h2>
+<ul><li>Prestadores de serviço no Lucro Real e no Lucro Presumido que recolhem PIS e Cofins sobre o faturamento com ISS embutido.</li><li>Empresas de saúde, engenharia, tecnologia, transporte, educação, publicidade e serviços em geral.</li><li>Grupos econômicos com empresas prestadoras de serviço, em que o valor somado entre os CNPJs costuma ser relevante.</li></ul>
+<h2>O que fazer agora</h2>
+<p>O primeiro passo é medir o valor: quanto de ISS entrou na base de PIS e Cofins em cada competência dos últimos 5 anos. Com esse número, a diretoria decide, junto com o jurídico, se vale proteger o direito com medida judicial antes da modulação. Há também um ponto de calendário: com a chegada da CBS em 2027, PIS e Cofins deixam de existir, e o que fica é o direito de recuperar o que já foi pago.</p>`,
+f:[['Migalhas: Tema 118, STF exclui ISS do PIS/Cofins','https://www.migalhas.com.br/depeso/467039/tema-118-stf-exclui-iss-do-piscofins-e-deixa-o-risco-com-a-empresa'],['APET: STF exclui ISS da base do PIS e da Cofins e adia modulação','https://apet.org.br/?p=143826'],['NetCPA: modulação está pendente','https://netcpa.com.br/colunas/stf-exclui-iss-da-base-do-pis-e-da-cofins-mas-modulacao-esta-pendente/28621']]},
+
+{s:'simples-puro-ou-hibrido-2027',c:'Simples Nacional',d:'2026-11-18',m:5,hot:1,art:'20/12',t:'Simples puro ou híbrido: ainda dá para rever a escolha do IBS e da CBS para 2027',x:'A janela de opção fechou em outubro, mas o cancelamento vai até 20 de dezembro. Veja quem deveria revisar a decisão antes da virada do ano.',
+b:`<p>Pela primeira vez, a opção pelo Simples Nacional para o ano seguinte não foi feita em janeiro. Para 2027, a Receita Federal abriu a janela em setembro de 2026, e as empresas também precisaram escolher como recolher os dois novos tributos da Reforma: dentro do DAS ("Simples puro") ou pelo regime regular, fora da guia única ("Simples híbrido").</p>
+<h2>Os prazos, segundo a Receita Federal</h2>
+<ul><li><strong>Opção pelo Simples Nacional 2027:</strong> de 1º de setembro a 15 de outubro de 2026.</li><li><strong>Opção pelo regime regular de IBS e CBS:</strong> de 1º de setembro a 30 de outubro de 2026.</li><li><strong>Cancelamento das opções:</strong> de 3 de novembro a 20 de dezembro de 2026.</li><li><strong>Nova janela:</strong> em março de 2027, com efeitos no segundo semestre.</li></ul>
+<p>Quem não fez a opção pelo regime regular ficou automaticamente no modelo puro no primeiro semestre de 2027. O MEI não participa dessa escolha.</p>
+<h2>Quando o híbrido costuma fazer sentido</h2>
+<p>O ponto central é o crédito. No modelo puro, o cliente pessoa jurídica aproveita um crédito menor sobre o que compra de uma empresa do Simples. No híbrido, a empresa recolhe IBS e CBS como as demais e transfere o crédito cheio, o que pesa a favor de quem vende principalmente para outras empresas (B2B). Para quem vende ao consumidor final, o modelo puro tende a ser mais simples e barato.</p>
+<div class="box"><p>A decisão depende de margem, perfil de clientes e créditos de compras. Vale simular os dois cenários antes de 20 de dezembro, enquanto o cancelamento ainda é possível.</p></div>`,
+f:[['Agência Gov / Receita Federal: entenda os novos prazos','https://agenciagov.ebc.com.br/noticias/202609/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade'],['Receita Federal: opção fora do regime unificado','https://agenciagov.ebc.com.br/noticias/202609/empresas-do-simples-nacional-ja-podem-optar-pelo-recolhimento-de-ibs-e-cbs-fora-do-regime-unificado'],['Manual da opção pelo regime regular (CGSN)','https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual%20op%C3%A7%C3%A3o%20regime%20regular%20IBS%20e%20CBS%20no%20Simples%20Nacional.pdf']]},
+
+{s:'cbs-2027-fim-pis-cofins',c:'Reforma Tributária',d:'2026-11-26',m:6,hot:1,art:'2027',t:'Em janeiro começa a CBS: PIS e Cofins deixam de existir',x:'O ano de teste acaba. A partir de 2027 a contribuição federal passa a valer de verdade, o IPI é zerado para a maior parte dos produtos e o Imposto Seletivo entra em vigor.',
+b:`<p>Depois de um 2026 de testes, a Reforma Tributária do consumo entra na fase que mexe no caixa. A Contribuição sobre Bens e Serviços (CBS) substitui PIS e Cofins a partir de 1º de janeiro de 2027, conforme a Emenda Constitucional 132/2023 e a Lei Complementar 214/2025.</p>
+<h2>O calendário da transição</h2>
+<ul><li><strong>2027:</strong> CBS em vigor e extinção de PIS e Cofins. IPI com alíquota zero, exceto para produtos com industrialização incentivada na Zona Franca de Manaus. Início do Imposto Seletivo.</li><li><strong>2027 e 2028:</strong> IBS ainda simbólico, com alíquota de 0,1%.</li><li><strong>2029 a 2032:</strong> ICMS e ISS caem gradualmente, enquanto o IBS sobe na mesma proporção.</li><li><strong>2033:</strong> sistema novo completo, com ICMS e ISS extintos.</li></ul>
+<h2>Onde as empresas mais erram</h2>
+<p>Preço e contrato. A CBS é cobrada "por fora" e gera crédito amplo, o que muda a conta de margem de quase todo produto e serviço. Contratos de longo prazo assinados com preço "com impostos" precisam ser revisados, e o ERP precisa estar parametrizado para destacar corretamente os novos tributos.</p>
+<div class="box"><p><strong>Atenção ao passado:</strong> com o fim de PIS e Cofins, os créditos e valores pagos a mais nos últimos 5 anos continuam recuperáveis, mas o relógio da prescrição segue correndo. Revisar antes da virada evita que esse saldo se perca na transição.</p></div>`,
+f:[['Agência Senado: lei cria o Comitê Gestor do IBS','https://www12.senado.leg.br/noticias/materias/2026/01/14/reforma-tributaria-lei-cria-comite-gestor-do-ibs-e-define-regras-do-imposto'],['Lei Complementar 214/2025 e Emenda Constitucional 132/2023','']]},
+
+{s:'teses-filhotes-stf',c:'Recuperação tributária',d:'2026-11-04',m:5,art:'3',t:'Depois do ISS: as outras "teses filhotes" que seguem a lógica do ICMS',x:'A vitória no Tema 118 reacende a discussão sobre outras exclusões da base do PIS e da Cofins. Entenda quais são e quem pode se beneficiar.',
+b:`<p>A decisão do STF de 2017 que tirou o ICMS da base do PIS e da Cofins (Tema 69) gerou uma série de discussões com o mesmo raciocínio: um tributo que só passa pelo caixa da empresa não pode ser tratado como receita dela. Essas discussões ficaram conhecidas como "teses filhotes".</p>
+<h2>As principais</h2>
+<ul><li><strong>Tema 118 (ISS na base do PIS/Cofins):</strong> decidido a favor dos contribuintes em outubro de 2026, com modulação ainda pendente.</li><li><strong>Tema 1067 (PIS e Cofins na própria base, o cálculo "por dentro"):</strong> alcança praticamente todas as empresas do regime não cumulativo.</li><li><strong>Tema 843 (créditos presumidos de ICMS na base do PIS/Cofins):</strong> relevante para empresas com incentivos fiscais estaduais.</li></ul>
+<h2>Como avaliar</h2>
+<p>Cada tese tem um alcance e um risco diferentes. O correto é medir o potencial de cada uma com os dados da própria empresa, verificar o andamento atualizado no STF e decidir com o jurídico se vale proteger o direito antes de uma eventual modulação. O que não se recomenda é compensar valores de teses ainda não decididas sem decisão judicial.</p>`,
+f:[['Contábeis: teses filhotes da tese do século no STF','https://www.contabeis.com.br/artigos/76147/teses-filhotes-da-tese-do-seculo-no-stf-em-2026/']]},
+
+{s:'lc-227-comite-gestor-ibs',c:'Reforma Tributária',d:'2026-01-15',m:4,art:'227',t:'Sancionada a LC 227/2026: Comitê Gestor do IBS e fim da regulamentação',x:'A segunda lei da Reforma organiza quem administra o IBS, como funciona o contencioso e como a arrecadação é dividida entre estados e municípios.',
+b:`<p>Em 13 de janeiro de 2026, foi sancionado com vetos o PLP 108/2024, publicado no dia seguinte como Lei Complementar 227/2026. Ela completa a regulamentação da Reforma Tributária do consumo, iniciada com a Lei Complementar 214/2025.</p>
+<h2>O que a lei define</h2>
+<ul><li>A criação definitiva do Comitê Gestor do IBS, órgão técnico de atuação nacional com sede no Distrito Federal, responsável por administrar, arrecadar e distribuir o imposto.</li><li>O processo administrativo tributário do IBS, ou seja, como o contribuinte se defende de uma autuação.</li><li>A distribuição da arrecadação entre estados, Distrito Federal e municípios.</li><li>Ajustes na própria LC 214/2025 e regras gerais para o ITCMD, que passa a ser progressivo.</li></ul>
+<h2>Na prática</h2>
+<p>Para as empresas, a principal consequência é que o IBS passa a ter um único regulamento e uma única porta de fiscalização e de defesa, no lugar de 27 legislações de ICMS e milhares de legislações municipais de ISS. A transição, porém, é longa: o IBS só substitui de fato o ICMS e o ISS entre 2029 e 2033.</p>`,
+f:[['Agência Senado: lei cria Comitê Gestor do IBS','https://www12.senado.leg.br/noticias/materias/2026/01/14/reforma-tributaria-lei-cria-comite-gestor-do-ibs-e-define-regras-do-imposto'],['Agência Gov: regulamentação da Reforma e federalismo cooperativo','https://agenciagov.ebc.com.br/noticias/202601/regulamentacao-reforma-tributaria-federalismo-fiscal-cooperativo']]},
+
+{s:'ano-de-teste-cbs-ibs-2026',c:'Reforma Tributária',d:'2026-03-10',m:4,art:'1%',t:'Ano de teste: CBS de 0,9% e IBS de 0,1% já aparecem na nota fiscal',x:'Em 2026 os novos tributos são destacados, mas compensados com PIS e Cofins. O teste serve para calibrar sistemas e a futura alíquota de referência.',
+b:`<p>Desde 1º de janeiro de 2026, as notas fiscais eletrônicas passaram a trazer campos para a CBS, com alíquota de 0,9%, e para o IBS, com 0,1%. É o chamado ano de teste da Reforma Tributária.</p>
+<h2>Há aumento de carga?</h2>
+<p>Não. Os valores de teste podem ser compensados com o que a empresa já recolhe de PIS e Cofins. O objetivo é testar os sistemas das empresas e do Fisco e gerar informação para calibrar as alíquotas definitivas.</p>
+<h2>O que conferir na sua empresa</h2>
+<ul><li>O ERP está emitindo NF-e, NFC-e e NFS-e com os novos campos preenchidos corretamente?</li><li>A classificação tributária de cada produto e serviço foi revisada?</li><li>O time fiscal consegue conciliar o que foi destacado com o que foi compensado?</li></ul>
+<div class="box"><p>Erros de parametrização em 2026 tendem a virar erros de recolhimento em 2027, quando a CBS passa a ser cobrada de verdade.</p></div>`,
+f:[['Contábeis: Reforma Tributária 2026, o que muda na transição','https://www.contabeis.com.br/noticias/73889/reforma-tributaria-2026-veja-o-que-muda-na-fase-de-transicao/'],['Brasil 61: como funcionará a fase de testes','https://brasil61.com/n/reforma-tributaria-saiba-como-funcionara-a-fase-de-testes-em-2026-bras2615477']]},
+
+{s:'reoneracao-da-folha-2027',c:'Folha de pagamento',d:'2026-10-20',m:4,art:'15%',t:'Reoneração da folha: em 2027 a contribuição sobe para 15%',x:'Empresas dos 17 setores desonerados entram no terceiro ano da transição. Veja o cronograma e o que revisar no orçamento.',
+b:`<p>A Lei 14.973/2024 encerrou a desoneração da folha de forma gradual. Durante a transição, a empresa recolhe uma parte da contribuição sobre a receita bruta (CPRB) e uma parte da contribuição patronal sobre a folha, até voltar ao regime normal.</p>
+<h2>O cronograma</h2>
+<ul><li><strong>2025:</strong> 80% da alíquota da CPRB e 5% sobre a folha.</li><li><strong>2026:</strong> 60% da CPRB e 10% sobre a folha.</li><li><strong>2027:</strong> 40% da CPRB e 15% sobre a folha.</li><li><strong>2028:</strong> fim da CPRB e contribuição patronal integral de 20% sobre a folha.</li></ul>
+<h2>Onde está a oportunidade</h2>
+<p>Com a contribuição sobre a folha subindo, cada rubrica tributada indevidamente pesa mais. Revisar as verbas que entram na base da contribuição patronal passa a ser uma das formas mais diretas de compensar o aumento de custo.</p>`,
+f:[['Migalhas: reoneração da folha de salários em 2026','https://www.migalhas.com.br/depeso/447519/reoneracao-da-folha-de-salarios--2026'],['Lei 14.973/2024','']]},
+
+{s:'inss-verbas-indenizatorias',c:'Folha de pagamento',d:'2026-09-15',m:5,art:'20%',t:'INSS patronal: quais verbas podem sair da base e quais não podem',x:'Os tribunais já definiram várias rubricas. Saber exatamente quais são evita tanto pagar a mais quanto compensar o que não deve.',
+b:`<p>A contribuição patronal de 20% (Lei 8.212/1991, art. 22) incide sobre o que remunera o trabalho. Verbas de natureza indenizatória não deveriam entrar na conta, mas muitas folhas ainda tributam tudo.</p>
+<h2>O que os tribunais já excluíram</h2>
+<ul><li><strong>Aviso prévio indenizado:</strong> STJ, Tema 478.</li><li><strong>Os 15 primeiros dias de afastamento por doença ou acidente:</strong> STJ, Tema 738.</li></ul>
+<h2>O que não dá para excluir</h2>
+<p>O terço constitucional de férias gozadas foi considerado tributável pelo STF no Tema 985. É um exemplo de tese que muitas empresas compensaram e depois tiveram que devolver com multa.</p>
+<div class="box"><p>A revisão correta da folha separa o que é tese consolidada do que é risco, rubrica por rubrica, e gera economia todos os meses, além da recuperação dos últimos 5 anos.</p></div>`,
+f:[['Lei 8.212/1991, art. 22; STJ, Temas 478 e 738; STF, Tema 985','']]},
+
+{s:'monofasico-simples-nacional',c:'Simples Nacional',d:'2026-08-27',m:4,art:'2×',t:'Monofásico no Simples: o imposto que muitas empresas pagam duas vezes',x:'Farmácias, autopeças, mercados e distribuidoras de bebidas são os casos mais comuns. A correção é feita no PGDAS-D e recupera 5 anos.',
+b:`<p>Em produtos com tributação monofásica de PIS e Cofins, o imposto é recolhido de uma vez pelo fabricante ou importador. Quem revende não deveria pagar de novo. Mesmo assim, é comum que empresas do Simples Nacional informem essas receitas no PGDAS-D sem a segregação correta e paguem os tributos outra vez dentro do DAS.</p>
+<h2>Quem mais é afetado</h2>
+<ul><li>Farmácias e drogarias (medicamentos e cosméticos).</li><li>Autopeças e oficinas que vendem peças.</li><li>Distribuidoras de bebidas, mercados e conveniências.</li><li>Postos de combustível.</li></ul>
+<h2>Como corrigir</h2>
+<p>A Lei Complementar 123/2006 (art. 18, § 4º-A) determina a segregação dessas receitas. A correção envolve conferir o NCM de cada produto vendido, retificar as declarações e pedir a restituição dos últimos 5 anos, que no Simples Nacional é feita de forma eletrônica.</p>`,
+f:[['Lei Complementar 123/2006, art. 18, § 4º-A','']]},
+
+{s:'tese-do-seculo-ainda-da',c:'Recuperação tributária',d:'2026-11-09',m:5,art:'69',t:'Tese do século: ainda dá para recuperar o ICMS na base do PIS e da Cofins?',x:'Muitas empresas ajustaram o cálculo daqui para a frente, mas não revisaram os últimos 5 anos. Com o fim do PIS e da Cofins em 2027, a conta precisa ser feita agora.',
+b:`<p>Em 2017, o STF decidiu no Tema 69 que o ICMS não compõe a base de cálculo do PIS e da Cofins. Em 2021, ao julgar os embargos, a Corte definiu que o valor a excluir é o ICMS destacado na nota e que os efeitos valem a partir de 15 de março de 2017, preservando quem já tinha ação ajuizada até essa data.</p>
+<h2>Onde ainda há dinheiro</h2>
+<ul><li>Empresas que corrigiram o cálculo, mas nunca pediram de volta o que pagaram a mais nos últimos 5 anos.</li><li>Empresas que excluíram o ICMS efetivamente pago, e não o destacado, e por isso recuperaram menos do que podiam.</li><li>Grupos em que só algumas empresas fizeram a revisão.</li></ul>
+<div class="box"><p>O prazo para pedir a restituição ou compensação é de 5 anos contados de cada pagamento (CTN, art. 168). Cada mês que passa leva embora uma competência.</p></div>`,
+f:[['STF, RE 574.706 (Tema 69); CTN, art. 168','']]},
+
+{s:'creditos-de-insumos-pis-cofins',c:'Recuperação tributária',d:'2026-07-21',m:5,art:'779',t:'Créditos de insumos: o que a empresa do Lucro Real pode estar deixando na mesa',x:'O STJ definiu que insumo é o que é essencial ou relevante para a atividade. Isso vai muito além da matéria-prima.',
+b:`<p>No regime não cumulativo, a empresa pode descontar créditos de PIS e Cofins sobre os insumos que utiliza. Durante anos, a Receita adotou uma interpretação restritiva do que seria insumo. Em 2018, o STJ fixou no Tema 779 (REsp 1.221.170) que insumo é tudo o que for essencial ou relevante para a atividade da empresa.</p>
+<h2>Exemplos comuns de créditos esquecidos</h2>
+<ul><li>Manutenção de máquinas e peças de reposição.</li><li>Equipamentos de proteção individual exigidos por lei.</li><li>Fretes entre estabelecimentos e na compra de insumos.</li><li>Serviços de limpeza e controle de pragas em indústrias de alimentos.</li><li>Depreciação de bens usados na produção.</li></ul>
+<h2>Cuidado com o fundamento</h2>
+<p>O critério da essencialidade e relevância exige prova. Cada crédito precisa estar ligado ao processo produtivo e documentado. É isso que separa uma recuperação segura de uma glosa na fiscalização.</p>`,
+f:[['STJ, REsp 1.221.170 (Tema 779)','']]},
+
+{s:'prazo-de-5-anos',c:'Recuperação tributária',d:'2026-06-30',m:3,art:'5 anos',t:'Prescrição: por que cada mês sem revisar custa dinheiro',x:'A lei dá 5 anos para pedir de volta o tributo pago a mais. Depois disso, o valor se perde, mesmo que o direito seja claro.',
+b:`<p>O Código Tributário Nacional (art. 168) dá ao contribuinte 5 anos, contados de cada pagamento, para pedir a restituição ou compensar o que pagou indevidamente. Isso vale para PIS, Cofins, INSS, IRPJ, CSLL e outros tributos.</p>
+<h2>Como funciona na prática</h2>
+<p>O prazo corre mês a mês. Se a empresa pagou a mais em janeiro de 2022, esse valor deixa de ser recuperável em janeiro de 2027. Por isso o diagnóstico dos últimos 60 meses é o ponto de partida de qualquer recuperação.</p>
+<div class="box"><p>A compensação é declarada pelo PER/DCOMP (Lei 9.430/1996, art. 74) e abate tributos futuros. A restituição em dinheiro segue o prazo da Receita.</p></div>`,
+f:[['CTN, art. 168; Lei 9.430/1996, art. 74','']]},
+
+{s:'autorregularizacao-antes-da-multa',c:'Blindagem fiscal',d:'2026-09-02',m:4,art:'75%',t:'Autorregularização: corrigir antes da intimação evita a multa de 75%',x:'Enquanto não há procedimento fiscal aberto, a empresa pode corrigir erros com a denúncia espontânea. Depois da intimação, a correção vem com multa de ofício.',
+b:`<p>O artigo 138 do Código Tributário Nacional prevê a denúncia espontânea: o contribuinte que corrige uma infração e paga o tributo com juros, antes de qualquer procedimento de fiscalização, fica livre das multas de ofício.</p>
+<h2>O que está em jogo</h2>
+<p>A multa de ofício padrão é de 75% do tributo devido (Lei 9.430/1996, art. 44). A espontaneidade se perde no momento em que a empresa é intimada do início de um procedimento fiscal.</p>
+<h2>Por onde começar</h2>
+<ul><li>Cruzar EFD-Contribuições, EFD ICMS/IPI, ECF e DCTF, como faz o Fisco.</li><li>Conferir a situação cadastral dos principais fornecedores.</li><li>Revisar créditos aproveitados com base em teses ainda não decididas.</li></ul>`,
+f:[['CTN, art. 138; Lei 9.430/1996, art. 44','']]},
+
+{s:'due-diligence-fornecedores',c:'Blindagem fiscal',d:'2026-08-12',m:4,art:'509',t:'Fornecedor irregular pode custar o seu crédito',x:'Quando a nota de um fornecedor é considerada inidônea, o Fisco tende a glosar o crédito de quem comprou. Saber se defender começa antes da compra.',
+b:`<p>Créditos de ICMS, PIS e Cofins dependem de notas fiscais válidas. Se o fornecedor é depois declarado inidôneo, o Fisco costuma glosar o crédito do comprador e cobrar o tributo com multa.</p>
+<h2>O que diz a jurisprudência</h2>
+<p>A Súmula 509 do STJ reconhece que o comerciante de boa-fé pode aproveitar créditos de ICMS de nota posteriormente declarada inidônea, desde que prove que a compra e venda de fato aconteceu. Na prática, a prova é o problema: contrato, pagamento bancário, transporte e entrada no estoque.</p>
+<h2>Como se proteger</h2>
+<ul><li>Checar a situação cadastral dos fornecedores antes e durante a relação.</li><li>Guardar comprovantes de pagamento e de transporte.</li><li>Monitorar os fornecedores de maior volume, que concentram o risco.</li></ul>
+<p>Com a Reforma, o tema ganha peso: o crédito de CBS e IBS fica ligado ao pagamento do tributo na etapa anterior.</p>`,
+f:[['STJ, Súmula 509','']]},
+
+{s:'grupos-economicos-na-reforma',c:'Grandes grupos',d:'2026-10-06',m:6,art:'5',t:'Cinco decisões que um grupo econômico precisa tomar antes de 2027',x:'Quanto mais CNPJs, regimes e operações entre empresas, maior o impacto da Reforma. Um roteiro para a diretoria e o conselho.',
+b:`<p>Para um grupo com várias empresas, a Reforma Tributária não é um ajuste no sistema fiscal. Ela muda preço, margem, fluxo de caixa e até a lógica de algumas estruturas societárias. Estas são as decisões que costumam ficar para depois e não deveriam.</p>
+<h2>1. Mapa tributário do grupo</h2>
+<p>Listar cada CNPJ, regime, atividade, créditos acumulados e benefícios fiscais. É a base de todo o resto.</p>
+<h2>2. Operações entre empresas do grupo</h2>
+<p>Vendas e serviços entre empresas do grupo continuam gerando débito e crédito. Estruturas que existiam por razões tributárias do sistema antigo precisam ser reavaliadas.</p>
+<h2>3. Saldos credores</h2>
+<p>Créditos acumulados de PIS, Cofins e ICMS precisam ser auditados e ter destino definido antes da migração.</p>
+<h2>4. Preços e contratos</h2>
+<p>Contratos de longo prazo e tabelas de preço precisam refletir a cobrança "por fora" da CBS e do IBS.</p>
+<h2>5. Governança da transição</h2>
+<p>Definir quem decide, com que dados e em que prazo. Entre 2026 e 2033 o grupo vai operar dois sistemas ao mesmo tempo.</p>`,
+f:[['Lei Complementar 214/2025; Lei Complementar 227/2026','']]},
+
+{s:'split-payment-o-que-e',c:'Reforma Tributária',d:'2026-05-19',m:4,art:'Split',t:'Split payment: o imposto separado na hora do pagamento',x:'Na Reforma, parte do pagamento de uma venda pode ir direto para o Fisco. Entenda o mecanismo e o efeito no capital de giro.',
+b:`<p>O split payment é um mecanismo previsto na Reforma Tributária em que o valor do IBS e da CBS é separado no momento da liquidação financeira de uma venda, por cartão, PIX, boleto ou outros meios, e enviado diretamente ao Fisco.</p>
+<h2>O que muda para a empresa</h2>
+<ul><li>O tributo deixa de passar pelo caixa da empresa vendedora.</li><li>O capital de giro que antes vinha do prazo entre receber e recolher diminui.</li><li>A conciliação entre vendas, recebimentos e tributos passa a ser crítica.</li></ul>
+<p>A implantação é gradual e depende de regulamentação e de sistemas dos bancos e meios de pagamento. Vale incluir o tema no planejamento financeiro desde já.</p>`,
+f:[['Lei Complementar 214/2025','']]},
+
+{s:'imposto-seletivo',c:'Reforma Tributária',d:'2026-04-14',m:3,art:'IS',t:'Imposto Seletivo: quais produtos passam a pagar mais a partir de 2027',x:'O novo imposto federal incide sobre bens e serviços considerados prejudiciais à saúde ou ao meio ambiente.',
+b:`<p>O Imposto Seletivo começa a valer em 2027 e incide uma única vez sobre bens e serviços considerados prejudiciais à saúde ou ao meio ambiente.</p>
+<h2>O que está na lista da LC 214/2025</h2>
+<ul><li>Veículos, embarcações e aeronaves.</li><li>Produtos fumígenos.</li><li>Bebidas alcoólicas e bebidas açucaradas.</li><li>Bens minerais.</li><li>Concursos de prognósticos e fantasy sport.</li></ul>
+<p>As alíquotas são definidas em lei ordinária. Empresas desses setores precisam incluir o novo imposto no preço e na projeção de margem para 2027.</p>`,
+f:[['Lei Complementar 214/2025','']]},
+
+{s:'jcp-depois-da-lei-14789',c:'Blindagem fiscal',d:'2026-05-05',m:3,art:'JCP',t:'Juros sobre capital próprio: o cálculo mudou e a Receita está olhando',x:'A Lei 14.789/2023 alterou as contas do patrimônio líquido que entram no cálculo do JCP. Quem não ajustou pode ter dedução glosada.',
+b:`<p>Os juros sobre capital próprio são uma forma de remunerar sócios e acionistas com dedução no IRPJ e na CSLL. A Lei 14.789/2023 mudou a base de cálculo: algumas contas do patrimônio líquido deixaram de entrar na conta a partir de 2024.</p>
+<h2>O risco</h2>
+<p>Empresas que mantiveram o cálculo antigo deduziram mais do que podiam. Esse é um dos temas acompanhados de perto pela fiscalização, e a correção antes de uma intimação permite a autorregularização sem multa de ofício.</p>
+<div class="box"><p>A revisão do JCP dos anos-calendário de 2024 em diante é rápida e costuma ser decisiva para grupos com patrimônio líquido relevante.</p></div>`,
+f:[['Lei 14.789/2023','']]}
+];
+const CATS=['Todas',...new Set(POSTS.map(p=>p.c))];
+POSTS.sort((a,b)=>b.d.localeCompare(a.d));
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let cat='Todas',q='';
+const card=p=>`<a class="card${p.hot?' hot':''}" href="#${p.s}"><div class="th"><b>${esc(p.art)}</b><span>${esc(p.c)}</span></div><div class="bd"><div class="meta"><span>${dt(p.d)}</span><span>${p.m} min de leitura</span></div><h3>${esc(p.t)}</h3><p>${esc(p.x)}</p></div></a>`;
+function list(){
+  const L=POSTS[0];
+  app.innerHTML=`<section class="top"><div class="wrap"><p class="kick">Blog da Gades</p><h1>Notícias e análises tributárias para quem decide</h1><p class="sub">Reforma Tributária, decisões dos tribunais, recuperação de créditos e blindagem fiscal, explicadas com o que a diretoria precisa saber e fazer.</p>
+  <a class="lead" href="#${L.s}"><div class="art"><small>${esc(L.c)} · destaque</small><span class="big">${esc(L.art)}</span></div><div class="tx"><div class="meta"><span class="cat">${esc(L.c)}</span><span>${dt(L.d)}</span><span>${L.m} min de leitura</span></div><h2>${esc(L.t)}</h2><p>${esc(L.x)}</p><span class="more">Ler a matéria <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+  <div class="bar"><div class="chips" role="group" aria-label="Filtrar por assunto">${CATS.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}</div><label class="search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar no blog" aria-label="Buscar no blog" value="${esc(q)}"></label></div>
+  <div class="grid" id="grid"></div></div></section>`;
+  grid();
+  $('#q').addEventListener('input',e=>{q=e.target.value;grid()});
+  app.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;app.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c===cat)));grid()});
+}
+function grid(){
+  const n=norm(q.trim());
+  const r=POSTS.slice(1).filter(p=>(cat==='Todas'||p.c===cat)&&(!n||norm(p.t+' '+p.x+' '+p.c).includes(n)));
+  if(cat!=='Todas'||n){const l=POSTS[0];if((cat==='Todas'||l.c===cat)&&(!n||norm(l.t+' '+l.x+' '+l.c).includes(n)))r.unshift(l)}
+  $('#grid').innerHTML=r.length?r.map(card).join(''):`<p class="empty">Nenhuma matéria encontrada. Tente outro termo ou assunto.</p>`;
+}
+function post(p){
+  const rel=POSTS.filter(x=>x!==p&&x.c===p.c).concat(POSTS.filter(x=>x!==p&&x.c!==p.c)).slice(0,3);
+  const fontes=p.f.map(([n,u])=>u?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`:`<li>${esc(n)}</li>`).join('');
+  app.innerHTML=`<article class="post"><nav class="crumb" aria-label="Você está em"><a href="#">Blog</a><span>/</span><span>${esc(p.c)}</span></nav>
+  <h1>${esc(p.t)}</h1><p class="dek">${esc(p.x)}</p><div class="meta"><span class="cat">${esc(p.c)}</span><span>${dt(p.d)}</span><span>${p.m} min de leitura</span><span>Equipe Gades</span></div>
+  <div class="body">${p.b}</div>
+  <div class="src"><b>Fontes e base legal</b><ul>${fontes}</ul></div>
+  <p class="note">Conteúdo informativo. Não substitui a análise do caso concreto da sua empresa.</p>
+  <div class="endcta"><h3>Quer saber quanto disso se aplica à sua empresa?</h3><a href="index.html">Agendar análise gratuita</a></div></article>
+  <section class="rel"><h2>Leia também</h2><div class="grid">${rel.map(card).join('')}</div></section>`;
+  document.title=p.t+' · Blog da Gades';
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1)),p=POSTS.find(x=>x.s===h);
+  if(p)post(p);else{document.title='Blog da Gades';list()}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+/* tema compartilhado com o site */
+const tgl=$('#tgl');
+const setTheme=t=>{document.documentElement.dataset.theme=t;const l=t==='light';tgl.setAttribute('aria-label',l?'Voltar para fundo preto':'Mudar para fundo branco');tgl.innerHTML=`<svg class="ico" aria-hidden="true"><use href="#i-${l?'moon':'sun'}"/></svg>`;try{localStorage.setItem('gades-tema',t)}catch(e){}};
+setTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
+tgl.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light'));
+$('#yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
