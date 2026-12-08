@@ -1,0 +1,7 @@
+services:
+  site:
+    build: .
+    container_name: gades
+    ports:
+      - "80:80"
+    restart: unless-stopped
