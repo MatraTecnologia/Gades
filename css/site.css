@@ -314,3 +314,296 @@ a.nv-tag[href]:hover{color:#fff}
 .hero.nv-n h1{font-size:clamp(40px,min(6.2vw,10.5vh),100px)}
 @media (max-height:760px){.hero .wrap{padding-bottom:8vh}.hero p{margin:22px 0 30px}.nv-bar{margin-top:34px}.nv-tag{margin-bottom:18px}}
 @media (max-width:560px){.hero:not(.sub) h1{font-size:40px}.hero.nv-n h1{font-size:34px}}
+/* menu Serviços mais limpo */
+nav .dd .sub{min-width:250px;padding:10px 0;left:-18px;counter-reset:s;box-shadow:0 18px 40px rgba(0,0,0,.16)}
+nav .dd .sub a{display:flex;align-items:baseline;gap:14px;padding:10px 22px;text-transform:none;letter-spacing:.01em;font-size:15px;color:var(--ink);transition:color .2s,padding .2s}
+nav .dd .sub a::before{counter-increment:s;content:"0" counter(s);font-size:11px;letter-spacing:.1em;color:var(--gold)}
+nav .dd .sub a:hover{background:none;color:var(--gold);padding-left:28px}
+nav .dd .sub a+a{border-top:1px solid var(--line)}
+
+/* botão flutuante de WhatsApp */
+.flt{display:flex;align-items:center;gap:12px;background:#1f9d55;padding:14px 22px 14px 16px;letter-spacing:.12em;font-size:11.5px}
+.flt svg{width:26px;height:26px;flex:none}
+.flt:hover{background:#17803f}
+@media (max-width:560px){.flt{padding:14px;right:16px;bottom:16px;border-radius:50%}.flt span{display:none}.flt svg{width:30px;height:30px}}
+
+/* menu do celular */
+.menu-bt{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative;z-index:3;flex-direction:column;justify-content:center;align-items:center;gap:6px;color:inherit}
+.menu-bt span{display:block;width:24px;height:1.5px;background:currentColor;transition:transform .3s,opacity .3s}
+header:not(.solid) .menu-bt{color:#fff}
+header.aberto .menu-bt{color:#fff}
+header.aberto .menu-bt span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+header.aberto .menu-bt span:nth-child(2){opacity:0}
+header.aberto .menu-bt span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+header.aberto .brand{position:relative;z-index:3}
+header.aberto .brand b,header.aberto .brand svg{color:#fff}
+body.trava{overflow:hidden}
+@media (max-width:1100px){nav{gap:26px}}
+@media (max-width:1240px){
+  .menu-bt{display:flex}
+  nav a:not(.btn),nav .dd{display:none}
+  header nav .btn{display:none}
+  header.aberto{backdrop-filter:none;-webkit-backdrop-filter:none}
+  header.aberto nav{position:fixed;inset:0;z-index:2;background:#0d0d0c;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:100px 8vw 40px;overflow-y:auto;text-transform:none;letter-spacing:0;animation:menuIn .3s ease}
+  header.aberto nav a:not(.btn){display:block;font:500 30px/1.15 var(--serif);color:#fff;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  header.aberto nav .dd{display:block;padding:0}
+  header.aberto nav .dd>a::after{display:none}
+  header.aberto nav .dd .sub{position:static;opacity:1;visibility:visible;transform:none;background:none;box-shadow:none;border:0;padding:4px 0 10px;min-width:0}
+  header.aberto nav .dd .sub a{font:400 16px/1.3 var(--sans);color:#cfc6b4;padding:9px 0;border:0}
+  header.aberto nav .dd .sub a:hover{padding-left:0}
+  header.aberto nav .btn{display:block;margin-top:30px;text-align:center;background:var(--gold);border-color:var(--gold);color:#fff;padding:18px}
+}
+@keyframes menuIn{from{opacity:0}to{opacity:1}}
+
+/* perguntas frequentes */
+.faq{max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:500 clamp(21px,2.2vw,27px)/1.25 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 30px/1 var(--sans);color:var(--gold);transition:transform .3s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--gold)}
+.faq details>div{padding:0 0 26px;max-width:70ch}
+.faq details p{color:var(--ink2);margin-bottom:12px}
+.faq details small{display:block;color:var(--mute);font-size:14px}
+.faq details small a{color:var(--gold);border-bottom:1px solid currentColor}
+.bloco small.ref{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;letter-spacing:.04em;color:var(--mute)}
+.bloco small.ref a{color:var(--gold);border-bottom:1px solid currentColor}
+nav a{white-space:nowrap}
+@media (max-width:1240px){header.aberto nav .dd .sub a{display:flex;gap:12px}}
+
+/* para quem: todo o Brasil */
+.quem{background:var(--ivory);padding:90px 0}
+.quem .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:4vw 7vw;align-items:start}
+.quem h2{font:500 clamp(36px,4.4vw,62px)/1.05 var(--serif)}
+.quem h2 em{color:var(--gold);font-style:italic}
+.quem p{font-size:19px;color:var(--ink2);max-width:46ch}
+.quem ul{grid-column:1/-1;list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.quem li{border:1px solid rgba(13,13,12,.28);padding:12px 20px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.quem li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);margin:0 12px 2px 0}
+@media (max-width:980px){.quem .wrap{grid-template-columns:1fr}.quem{padding:70px 0}.quem li{font-size:11px;padding:10px 14px}}
+/* barra de progresso controlada pelo JS (sem animação própria) */
+.nv-bar button i,.nv-bar button.on i,.nv-bar button.feito i{animation:none;transition:none;width:0}
+
+/* botão de menu sempre encostado na direita */
+@media (max-width:1240px){.menu-bt{order:3;margin-right:-10px}header .wrap>nav{order:2}}
+
+/* faixa grupos: texto explicativo */
+.faixa .tag{display:inline-block;color:var(--gold2);font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:22px}
+.faixa h2{max-width:16ch}
+.faixa li b{display:block;font-weight:500;font-size:16px;letter-spacing:.04em;margin-bottom:8px}
+.faixa li span{display:block;font-size:14px;line-height:1.55;letter-spacing:0;color:rgba(255,255,255,.72);max-width:26ch}
+@media (max-width:760px){.faixa{background-attachment:scroll;min-height:0;padding:96px 0}.faixa ul{gap:32px;margin-top:40px}.faixa h2{font-size:40px}.faixa ul{flex-direction:column}.faixa li{min-width:0}.faixa li span{max-width:none}}
+
+/* home focada em recuperação */
+.blocos.home{margin:56px 0 40px}
+.blocos.home .bloco{display:block;color:inherit;transition:background .4s}
+.blocos.home .bloco:hover{background:#fff}
+.blocos.home .bloco h3{font-size:24px}
+.servicos.tres{grid-template-columns:repeat(3,1fr)}
+@media (max-width:980px){.blocos.home{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.blocos.home{grid-template-columns:1fr}.blocos.home .bloco{padding:30px 24px}.servicos.tres{grid-template-columns:1fr}}
+#creditos{padding-bottom:110px}
+
+/* subtítulo da marca: ASSESSORIA E RECUPERAÇÃO TRIBUTÁRIA */
+.brand small{letter-spacing:.16em}
+@media (max-width:560px){.brand small{font-size:7.5px;letter-spacing:.12em}}
+.brand small{white-space:nowrap}@media (max-width:760px){footer .cols>div:first-child{grid-column:1/-1}footer .cols p{max-width:none}}
+
+/* quem pode ter crédito */
+.quem .regimes{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(13,13,12,.14);margin-top:14px}
+.quem .regimes div{background:var(--ivory);padding:30px 26px 34px}
+.quem .regimes b{display:block;font:500 24px/1.1 var(--serif);margin-bottom:12px;padding-top:16px;border-top:2px solid var(--gold);width:100%}
+.quem .regimes span{display:block;font-size:15px;line-height:1.55;color:var(--ink2)}
+@media (max-width:980px){.quem .regimes{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.quem .regimes{grid-template-columns:1fr}.quem .regimes div{padding:24px 0 26px}.quem .regimes{background:none;gap:0}}
+
+/* botão principal do topo: muda com cada frase; menor no celular */
+#nvCta{transition:opacity .35s,background .25s;text-align:center}
+@media (max-width:560px){.hero .acts{gap:18px}.hero .btn.big{padding:15px 22px;font-size:11px;letter-spacing:.14em}}
+
+/* rodapé: a marca fica igual à do topo (a regra "footer .cols span" desmontava o logo) */
+footer .cols .brand{display:flex;padding:0}
+footer .cols .brand .wm{display:flex;padding:0}
+footer .cols .brand small{display:block;padding:0;color:var(--gold2)}
+/* rodapé no celular: Contato em largura total, menos espaço vazio */
+@media (max-width:760px){
+  footer .cols{gap:34px 24px;padding:56px 0 36px}
+  footer .cols>div:last-child{grid-column:1/-1}
+  footer .base{flex-direction:column;gap:8px;padding:22px 0 90px}
+}
+
+/* página inicial = recuperação de tributos: garantias abaixo dos botões da abertura */
+.hero-prova{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding:0;font-size:13px;letter-spacing:.06em;color:#d8cfbd;opacity:0;animation:up 1s 1.3s forwards}
+.hero-prova li{display:flex;align-items:center;gap:10px}
+.hero-prova li::before{content:"";width:7px;height:7px;background:var(--gold2);transform:rotate(45deg);flex:none}
+.hero .nv-tag{margin-bottom:22px}
+@media (max-width:560px){.hero-prova{flex-direction:column;gap:10px;margin-top:30px;font-size:12px}}
+.foto-l .t .btn{margin-top:28px}
+/* celular: abertura rotativa com altura de tela inteira, para a frase mais longa não empurrar a página */
+@media (max-width:760px){.hero:not(.sub){min-height:100vh;min-height:100svh}}
+
+/* menu "Mais": serviços e conteúdo num só submenu, com dois grupos */
+nav .dd.mais .sub span.g{display:block;padding:12px 22px 4px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);counter-set:s 0}
+nav .dd.mais .sub span.g~span.g{margin-top:8px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:1240px){
+  header.aberto nav .dd.mais>a{display:none}
+  header.aberto nav .dd.mais .sub{padding:0}
+  header.aberto nav .dd.mais .sub span.g{padding:26px 0 6px;color:var(--gold2);border:0;margin:0}
+}
+
+/* botão do WhatsApp: círculo verde com o símbolo; acima do selo da Netlify no canto */
+.flt,.flt:hover{width:60px;height:60px;padding:0;justify-content:center;border-radius:50%;background:#25d366;bottom:74px;right:24px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.flt:hover{background:#1ebe5b}
+.flt span{display:none}
+.flt svg{width:32px;height:32px}
+@media (max-width:560px){.flt,.flt:hover{width:56px;height:56px;padding:0;right:16px;bottom:70px}.flt svg{width:30px;height:30px}}
+
+/* "Quem pode ter crédito" encosta na seção do prazo, sem faixa clara no meio */
+.quem+.foto-l{margin-top:0}
+
+/* menu do celular: tudo no mesmo estilo, sem números */
+@media (max-width:1240px){
+  header.aberto nav a:not(.btn),header.aberto nav .dd .sub a{display:block;font:500 24px/1.2 var(--serif);color:#fff;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  header.aberto nav .dd .sub a::before{display:none}
+  header.aberto nav .dd.mais .sub span.g{padding:30px 0 8px;font-size:11px;letter-spacing:.24em;color:var(--gold2)}
+  header.aberto nav .btn{margin-top:34px}
+}
+.flt:not(.on){transform:translateY(170px)}
+
+/* menu do celular mais limpo: 2 itens principais grandes; o resto pequeno, sem linhas */
+@media (max-width:1240px){
+  header.aberto nav{padding-top:110px}
+  header.aberto nav>a:not(.btn){font:500 28px/1.2 var(--serif);padding:10px 0;border:0}
+  header.aberto nav .dd.mais{margin-top:22px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12)}
+  header.aberto nav .dd .sub a{font:400 16px/1.3 var(--sans);color:#bdb4a3;padding:8px 0;border:0}
+  header.aberto nav .dd .sub a:hover{color:#fff}
+  header.aberto nav .dd.mais .sub span.g{padding:24px 0 6px}
+}
+
+/* alerta: caixa clara com faixa dourada (substitui a caixa preta em todas as páginas) */
+.alerta{background:#fbf8f1;color:var(--ink2);border:1px solid var(--line);border-left:4px solid var(--gold);padding:30px 36px 30px 34px;margin:46px 0;position:relative}
+.alerta h3{color:var(--ink);font:500 26px/1.15 var(--serif);margin-bottom:10px;display:flex;align-items:center;gap:14px}
+.alerta h3::before{content:"!";flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font:600 16px/28px var(--sans);text-align:center}
+.alerta p{max-width:85ch}
+.alerta a{color:var(--gold);border-bottom:1px solid currentColor}
+@media (max-width:560px){.alerta{padding:24px 22px}.alerta h3{font-size:22px}}
+
+/* página Transação e parcelamento */
+.tp-k{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.tp-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:center;padding-top:90px;padding-bottom:30px}
+.tp-intro h2{font:500 clamp(36px,4.2vw,60px)/1.05 var(--serif);margin-bottom:22px}
+.tp-intro h2 em{color:var(--gold)}
+.tp-intro p{font-size:18px;color:var(--ink2);margin-bottom:14px;max-width:56ch}
+.tp-cert{background:#fff;padding:36px 34px;border-top:3px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.06)}
+.tp-cert b{display:block;font:500 28px/1.15 var(--serif);margin-bottom:12px}
+.tp-cert p{font-size:16px;color:var(--ink2);margin-bottom:14px}
+.tp-cert small{font-size:12.5px;color:var(--mute);letter-spacing:.03em}
+.tp-orgaos{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:56px 0 90px;align-items:start}
+.tp-orgao{background:#fff;padding:40px 38px}
+.tp-orgao.destaque{background:#ddd3bf}
+.tp-orgao h3{font:500 40px/1 var(--serif);margin-bottom:22px}
+.tp-orgao ul{list-style:none}
+.tp-orgao li{padding:16px 0;border-top:1px solid rgba(13,13,12,.12);font-size:16px;color:var(--ink2)}
+.tp-orgao li b{display:block;font-weight:500;color:var(--ink);font-size:17px;margin-bottom:4px}
+.tp-orgao li small{display:block;margin-top:6px;font-size:12.5px;color:var(--mute)}
+.tp-orgao li a{color:var(--gold);border-bottom:1px solid currentColor}
+.tp-nota{margin-top:10px;padding-top:16px;border-top:1px solid rgba(13,13,12,.12);font-size:15px;color:var(--ink2)}
+.tp-local{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:56px 0 30px}
+.tp-local>div{border-left:3px solid var(--gold);padding:6px 0 6px 28px}
+.tp-local h3{font:500 28px/1.15 var(--serif);margin-bottom:10px}
+.tp-local p{color:var(--ink2);max-width:50ch}
+@media (max-width:980px){.tp-intro,.tp-orgaos,.tp-local{grid-template-columns:1fr}.tp-intro{padding-top:60px}}
+@media (max-width:560px){.tp-orgao{padding:30px 22px}.tp-orgao h3{font-size:32px}.tp-cert{padding:28px 22px}}
+
+/* celular e tablet: os dois serviços principais numa faixa fixa abaixo do logo (fora do menu) */
+.atalhos{display:none}
+@media (max-width:1240px){
+  .atalhos{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.18)}
+  .atalhos a{display:flex;align-items:center;justify-content:center;text-align:center;height:44px;padding:0 8px;font:400 11px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+  .atalhos a+a{border-left:1px solid rgba(255,255,255,.18)}
+  .atalhos a.on{color:var(--gold2)}
+  header.solid .atalhos{border-color:var(--line)}
+  header.solid .atalhos a{color:var(--ink)}
+  header.solid .atalhos a+a{border-color:var(--line)}
+  header.solid .atalhos a.on{color:var(--gold)}
+  .hero{margin-top:-121px}
+  .hero.sub{padding-top:190px}
+  header.aberto nav>a:not(.btn){display:none}
+  header.aberto nav .dd.mais{margin-top:0;border-top:0}
+  header.aberto nav .dd.mais .sub span.g:first-child{padding-top:4px}
+  header.aberto nav .dd .sub a{font-size:18px;padding:9px 0}
+}
+@media (max-width:380px){.atalhos a{font-size:10px;letter-spacing:.08em}}
+@media (max-width:1240px){.atalhos a{font:400 13.5px/1.2 var(--sans);letter-spacing:.02em;text-transform:none}}
+@media (max-width:380px){.atalhos a{font-size:12.5px;letter-spacing:0}}
+@media (max-width:1240px){.hero:not(.sub){padding-top:160px}}
+
+/* celular e tablet: Recuperação e Transação na mesma linha do logo (opção 1 escolhida pelo usuário).
+   Substitui a faixa abaixo do logo; a frase do logo quebra em duas linhas para caber. */
+@media (max-width:1240px){
+  .hero{margin-top:-76px}
+  .hero.sub{padding-top:150px}
+  .hero:not(.sub){padding-top:110px}
+  header .wrap{gap:12px}
+  .atalhos{display:flex;gap:16px;margin-left:auto;border:0;order:2}
+  .atalhos a,header.solid .atalhos a{display:block;height:auto;padding:4px 0;border-bottom:1px solid transparent;font:400 13px/1.15 var(--sans);letter-spacing:0;text-transform:none;text-align:center;color:#fff}
+  .atalhos a+a,header.solid .atalhos a+a{border-left:0}
+  .atalhos a.on{color:var(--gold2);border-bottom-color:var(--gold2)}
+  header.solid .atalhos a{color:var(--ink)}
+  header.solid .atalhos a.on{color:var(--gold);border-bottom-color:var(--gold)}
+  .brand{gap:9px;min-width:0}
+  .brand svg{width:30px;height:30px}
+  .brand b{font-size:19px}
+  .brand small{width:104px;white-space:normal;font-size:6.6px;letter-spacing:.14em;line-height:1.35;margin-top:4px}
+}
+@media (min-width:600px) and (max-width:1240px){
+  .atalhos{gap:34px}
+  .atalhos a,header.solid .atalhos a{font-size:14px}
+  .atalhos a br{display:none}
+  .brand svg{width:34px;height:34px}.brand b{font-size:21px}
+  .brand small{width:auto;white-space:nowrap;font-size:8.5px;letter-spacing:.27em;margin-top:6px}
+}
+@media (max-width:370px){
+  header .wrap{gap:8px}
+  .atalhos{gap:10px}
+  .atalhos a,header.solid .atalhos a{font-size:11.5px}
+  .brand{gap:7px}.brand svg{width:26px;height:26px}.brand b{font-size:16px}
+  .brand small{width:88px;font-size:5.6px}
+}
+@media (max-width:599px){
+  .brand small{width:96px;letter-spacing:.06em;font-size:6.6px}
+  header.solid .atalhos a:not(.on),.atalhos a:not(.on){border-bottom-color:transparent}
+}
+@media (max-width:370px){.brand small{width:84px;font-size:5.8px;letter-spacing:.04em}}
+@media (max-width:599px){.brand,.atalhos{flex:none}}
+@media (max-width:400px){.atalhos{gap:12px}.atalhos a,header.solid .atalhos a{font-size:12px}header .wrap{gap:10px}}
+@media (max-width:370px){.atalhos{gap:9px}.atalhos a,header.solid .atalhos a{font-size:11px}header .wrap{gap:7px}.brand small{width:80px}}
+
+/* frase do logo: sempre exatamente 2 linhas no celular ("Assessoria e" / "Recuperação Tributária"),
+   sem depender da largura da letra de cada aparelho (no iPhone quebrava em 3) */
+@media (max-width:599px){
+  .brand small{width:auto;white-space:nowrap;font-size:6.6px;letter-spacing:.05em}
+  .brand small span{display:block}
+}
+@media (max-width:370px){.brand small{font-size:5.8px;letter-spacing:.03em}}
+
+/* títulos da abertura: mais espaço entre linhas, para acento e "g/p" não encostarem na linha vizinha */
+.hero h1{line-height:1.02}
+.hero.sub h1{line-height:1.06}
+@media (max-width:760px){.hero h1{line-height:1.08}.hero.sub h1{line-height:1.1}}
+/* frase do logo no celular com mais respiro (estava "embolada") */
+@media (max-width:599px){
+  .brand small{font-size:6.8px;letter-spacing:.08em;line-height:1.55;margin-top:5px;font-weight:600}
+  .brand b{font-size:19px;line-height:1}
+}
+@media (max-width:384px){.atalhos{gap:10px}.atalhos a,header.solid .atalhos a{font-size:11.5px}header .wrap{gap:8px}.brand small{font-size:6.4px;letter-spacing:.06em}}
+@media (max-width:350px){.atalhos{gap:8px}.atalhos a,header.solid .atalhos a{font-size:10.5px}.brand b{font-size:16px}.brand small{font-size:5.6px;letter-spacing:.04em}}
+@media (max-width:360px){.btn{letter-spacing:.12em;padding-left:18px;padding-right:18px}}
+/* celular: texto da abertura logo abaixo do topo (antes ficava encostado embaixo da tela) */
+@media (max-width:760px){
+  .hero:not(.sub){min-height:0;align-items:flex-start;padding-top:112px}
+  .hero:not(.sub) .wrap{box-sizing:border-box;padding-bottom:44px;min-height:615px}
+}
+@media (max-width:374px){.hero:not(.sub) .wrap{min-height:660px}}
