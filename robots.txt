@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gades.com.br/sitemap.xml
+Sitemap: https://gadesassessoria.com/sitemap.xml
